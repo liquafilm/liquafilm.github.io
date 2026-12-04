@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Liquafilm — A window add-on that saves money and energy</title>
+  <meta name="description" content="Liquafilm is a liquid-filled screen for the windows you already have. It dims, blurs and filters sunlight on demand, cutting indoor energy use by up to 60% (modeled).">
+  <meta name="theme-color" content="#0a0d1a">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Liquafilm — A window add-on that saves money and energy">
+  <meta property="og:description" content="A liquid screen that adheres to the windows you already have. Dim, blur and filter sunlight on demand — with zero power to hold a state.">
+  <meta property="og:image" content="assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- When deployed, change og:image to an absolute URL, e.g. https://liquafilm.com/assets/img/og-image.jpg -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Liquafilm",
+    "description": "A retrofittable, liquid-infused screen that adheres to existing windows and dims, diffuses and filters sunlight on demand.",
+    "email": "rkay@seas.harvard.edu",
+    "location": { "@type": "Place", "name": "Cambridge, Massachusetts" },
+    "member": [
+      { "@type": "Person", "name": "Raphael Kay" },
+      { "@type": "Person", "name": "Richard Ding" }
+    ]
+  }
+  </script>
+
+  <link rel="preload" href="assets/fonts/instrument-serif-normal-latin-jizBRFtNs2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-italic-latin-jizHRFtNs2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist-normal-latin-gyByhwUxId.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="preload" as="image" href="assets/img/hero-prototype-sec.jpg">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav" role="banner">
+    <div class="wrap nav__inner">
+      <a class="wordmark" href="#top" aria-label="Liquafilm — home">Liquafilm<span class="wordmark__dot" aria-hidden="true"></span></a>
+      <nav aria-label="Primary">
+        <ul class="nav__links">
+          <li><a href="#why-now">Why now</a></li>
+          <li><a href="#technology">Technology</a></li>
+          <li><a href="#compare">Compare</a></li>
+          <li><a href="#pilot">Pilot</a></li>
+          <li><a href="#recognition">Recognition</a></li>
+          <li><a href="#team">Team</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--sm nav__cta" href="#contact">Request a pilot
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+        <span class="nav__toggle-bars" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+    <div class="nav__drawer" id="nav-drawer">
+      <a href="#why-now">Why now</a>
+      <a href="#technology">Technology</a>
+      <a href="#compare">Compare</a>
+      <a href="#pilot">Pilot</a>
+      <a href="#recognition">Recognition</a>
+      <a href="#team">Team</a>
+      <a class="btn" href="#contact">Request a pilot</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero theme-ink" id="top" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero__grid">
+          <div>
+            <a class="hero__kicker reveal" href="#pilot">
+              <span class="hero__kicker-tag">2026</span>
+              HouseZero pilot complete
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <h1 class="display display--xl reveal" id="hero-title" style="--d:.05s">A window add&#8209;on that <em>saves money and energy.</em></h1>
+            <p class="lede reveal" style="--d:.12s">Liquafilm is a liquid&#8209;filled screen for the windows you already have. It dims, blurs and filters sunlight on demand, cutting indoor energy use by <strong>up to 60%</strong> (modeled).<sup class="fn"><a href="#spec-notes" aria-label="Notes on performance figures">*</a></sup></p>
+            <div class="hero__actions reveal" style="--d:.18s">
+              <a class="btn" href="#contact">Request a pilot
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <a class="btn btn--ghost" href="#technology">Try the three controls</a>
+            </div>
+          </div>
+
+          <figure class="hero__media" style="margin:0">
+            <img src="assets/img/hero-prototype-sec.jpg" alt="Looking up through a Liquafilm prototype screen mounted on a tall glass facade; the view of clouds and buildings is tinted green by the fluid inside." width="1200" height="1600" fetchpriority="high">
+            <div class="fluid" aria-hidden="true">
+              <div class="fluid__body"></div>
+              <div class="fluid__edge"></div>
+            </div>
+            <figcaption class="hero__tag">
+              <span>— Liquafilm Gen&#8209;2<strong>First commercial&#8209;scale prototype</strong></span>
+              <span class="hero__tag-state"><i aria-hidden="true"></i>100 × 75 cm</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <dl class="specs reveal">
+          <div class="spec">
+            <dt class="visually-hidden">Energy savings</dt>
+            <dd style="margin:0">
+              <div class="spec__value"><span class="spec__pre">Up to</span><span data-count="60">60</span><small>%</small></div>
+              <div class="spec__label">Modeled cut in indoor energy use*</div>
+            </dd>
+          </div>
+          <div class="spec">
+            <dt class="visually-hidden">Holding power</dt>
+            <dd style="margin:0">
+              <div class="spec__value">0<small>W</small></div>
+              <div class="spec__label">To hold any optical state</div>
+            </dd>
+          </div>
+          <div class="spec">
+            <dt class="visually-hidden">Switching speed</dt>
+            <dd style="margin:0">
+              <div class="spec__value">&lt;1<small>min</small></div>
+              <div class="spec__label">To switch between states</div>
+            </dd>
+          </div>
+          <div class="spec">
+            <dt class="visually-hidden">Cost</dt>
+            <dd style="margin:0">
+              <div class="spec__value">70–80<small>%</small></div>
+              <div class="spec__label">Lower cost than an advanced&#8209;glazing replacement*</div>
+            </dd>
+          </div>
+        </dl>
+        <p class="spec-notes" id="spec-notes">* Energy savings are from company models; cost is a company estimate against advanced&#8209;glazing replacement. Peer&#8209;reviewed modeling of the underlying multilayer technology shows more than 43% annual savings over existing technologies (<a href="https://doi.org/10.1073/pnas.2210351120" target="_blank" rel="noopener">PNAS, 2023</a>).</p>
+
+        <div class="featured reveal">
+          <span class="mono">As featured in</span>
+          <div class="featured__row">
+            <span class="serif">Nature</span>
+            <span>Bloomberg</span>
+            <span class="serif">Forbes</span>
+            <span>Fast Company</span>
+            <span>IEEE Spectrum</span>
+            <span>Ars Technica</span>
+            <span class="serif">Harvard SEAS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= THE STAKE ================= -->
+    <section class="section theme-cream" id="problem" aria-labelledby="problem-title">
+      <div class="wrap">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow reveal"><span class="eyebrow__num">01</span> The stake</p>
+            <h2 class="display display--lg reveal" id="problem-title">Buildings are among the largest energy sinks on the planet — <em>and windows are the leak.</em></h2>
+          </div>
+          <p class="lede reveal">Heating, cooling and lighting the spaces we live and work in is one of the biggest line items on Earth's energy bill. Glass is where much of it escapes.</p>
+        </div>
+
+        <div class="stakes">
+          <div class="stat-list">
+            <div class="stat-row reveal">
+              <div class="stat-row__value">~<span data-count="30">30</span><small>%</small></div>
+              <div class="stat-row__label">of the world's final energy is <strong>used by buildings</strong><sup class="fn"><a href="#src-1" aria-label="Source 1">1</a></sup></div>
+            </div>
+            <div class="stat-row reveal">
+              <div class="stat-row__value">&gt;<span data-count="50">50</span><small>%</small></div>
+              <div class="stat-row__label">of global electricity is <strong>consumed in buildings</strong><sup class="fn"><a href="#src-2" aria-label="Source 2">2</a></sup></div>
+            </div>
+            <div class="stat-row reveal">
+              <div class="stat-row__value"><span data-count="26">26</span><small>%</small></div>
+              <div class="stat-row__label">of energy&#8209;sector CO₂ comes from <strong>operating buildings</strong> — about a third once construction is counted<sup class="fn"><a href="#src-3" aria-label="Source 3">3</a></sup></div>
+            </div>
+          </div>
+
+          <div class="waffle-card reveal">
+            <div class="waffle-card__head">
+              <div class="waffle-card__big">~<span data-count="30">30</span><small>%</small></div>
+              <p>of the energy lost from heating and cooling a building escapes through its windows.<sup class="fn"><a href="#src-4" aria-label="Source 4">4</a></sup></p>
+            </div>
+            <div class="waffle" data-lit="30" role="img" aria-label="Waffle chart: 30 of 100 squares highlighted, representing the roughly 30% of heating and cooling energy loss that happens through windows."></div>
+            <div class="waffle-legend" aria-hidden="true">
+              <span>Lost through windows</span>
+              <span>Other losses</span>
+            </div>
+            <p class="waffle-card__note">In the US, windows influence end uses that make up more than 40% of all building energy.<sup class="fn"><a href="#src-4b" aria-label="Source 5">5</a></sup></p>
+          </div>
+        </div>
+
+        <div class="sources" id="sources-stake">
+          <span class="mono">Sources</span>
+          <ol>
+            <li id="src-1">International Energy Agency, <a href="https://www.iea.org/commentaries/more-efficient-and-flexible-buildings-are-key-to-clean-energy-transitions" target="_blank" rel="noopener">“More efficient and flexible buildings are key to clean energy transitions”</a> (2024).</li>
+            <li id="src-2">International Energy Agency, <a href="https://www.iea.org/reports/the-critical-role-of-buildings" target="_blank" rel="noopener">“Perspectives for the Clean Energy Transition: The Critical Role of Buildings”</a> (2019) — more than 55%.</li>
+            <li id="src-3">International Energy Agency, <a href="https://www.iea.org/reports/breakthrough-agenda-report-2023/buildings" target="_blank" rel="noopener">“Breakthrough Agenda Report 2023: Buildings”</a> — operations 26%, embodied 7% (2022).</li>
+            <li id="src-4">Lawrence Berkeley National Laboratory, <a href="https://windows.lbl.gov/outreach" target="_blank" rel="noopener">Windows &amp; Daylighting Group</a>.</li>
+            <li id="src-4b">U.S. Department of Energy, Building Technologies Office, <a href="https://www.energy.gov/sites/default/files/2023-12/bto-electrochromic-window-report-121123.pdf" target="_blank" rel="noopener">“Better Windows, Better Outcomes”</a> (2023).</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WHY NOW ================= -->
+    <section class="section whynow theme-ink" id="why-now" aria-labelledby="whynow-title">
+      <div class="whynow__bg" aria-hidden="true">
+        <img src="assets/img/web/office-tower-night-lit-windows.jpg" alt="" loading="lazy">
+      </div>
+      <div class="wrap">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow reveal"><span class="eyebrow__num">02</span> The retrofit moment · New York City</p>
+            <h2 class="display display--lg reveal" id="whynow-title">Laws are demanding action. <em>Replacing every window isn't the answer.</em></h2>
+          </div>
+          <p class="lede reveal">Cities are mandating building&#8209;performance upgrades this decade, with steep fines for missing them. Full window replacements are slow, disruptive and expensive.</p>
+        </div>
+
+        <div class="pressure">
+          <article class="pressure__card reveal">
+            <span class="mono">— Impending regulation</span>
+            <div class="pressure__value">$268<small>/t</small></div>
+            <div class="pressure__title">Fine per metric ton of CO₂e over the cap, every year</div>
+            <p class="pressure__body">Local Law 97 covers roughly 50,000 large NYC buildings. Limits tighten sharply in 2030, when citywide fines could exceed $900M a year.<sup class="fn"><a href="#src-6" aria-label="Source 6">6</a>,<a href="#src-7" aria-label="Source 7">7</a></sup></p>
+          </article>
+          <article class="pressure__card reveal" style="--d:.08s">
+            <span class="mono">— The gap</span>
+            <div class="pressure__value">~57%</div>
+            <div class="pressure__title">of covered buildings exceed their 2030 carbon caps</div>
+            <p class="pressure__body">For glass&#8209;heavy towers, windows are one of the biggest levers — and one of the most expensive to pull.<sup class="fn"><a href="#src-8" aria-label="Source 8">8</a></sup></p>
+          </article>
+          <article class="pressure__card reveal" style="--d:.16s">
+            <span class="mono">— The status quo</span>
+            <div class="pressure__value">$50–150<small>/ft²</small></div>
+            <div class="pressure__title">Retail price of electrochromic smart glass</div>
+            <p class="pressure__body">That's before tear&#8209;out and installation, compared with $15–30/ft² for conventional windows. A full replacement also means permits, crews and disrupted tenants.<sup class="fn"><a href="#src-9" aria-label="Source 9">9</a></sup></p>
+          </article>
+        </div>
+
+        <div class="friction reveal" aria-label="What a full window replacement involves">
+          <span class="chip chip--strike">Permits</span>
+          <span class="chip chip--strike">Scaffolding &amp; cranes</span>
+          <span class="chip chip--strike">Specialist crews</span>
+          <span class="chip chip--strike">Tenant displacement</span>
+          <span class="chip chip--strike">New insulated glass units</span>
+        </div>
+
+        <div class="sources">
+          <span class="mono">Sources</span>
+          <ol start="6">
+            <li id="src-6">City of New York, <a href="https://accelerator.nyc/ll97" target="_blank" rel="noopener">NYC Accelerator — Local Law 97</a>; <a href="https://www.urbangreencouncil.org/what-we-do/driving-innovative-policy/ll97/" target="_blank" rel="noopener">Urban Green Council</a>.</li>
+            <li id="src-7">Real Estate Board of New York, <a href="https://www.rebny.com/press-release/report-local-law-97-fines/" target="_blank" rel="noopener">“Fines on NYC Property Owners for Buildings Emissions Could Exceed $900M Each Year by 2030”</a> (2023).</li>
+            <li id="src-8">City of New York, <a href="https://accelerator.nyc/ll97" target="_blank" rel="noopener">NYC Accelerator — Local Law 97</a>, based on 2024 benchmarking data.</li>
+            <li id="src-9">U.S. Department of Energy, Building Technologies Office, <a href="https://www.energy.gov/sites/default/files/2023-12/bto-electrochromic-window-report-121123.pdf" target="_blank" rel="noopener">“Better Windows, Better Outcomes”</a> (2023).</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SOLUTION ================= -->
+    <section class="section theme-cream" id="solution" aria-labelledby="solution-title">
+      <div class="wrap">
+        <div class="solution">
+          <div>
+            <p class="eyebrow reveal"><span class="eyebrow__num">03</span> The solution · A retrofit add&#8209;on</p>
+            <h2 class="display display--lg reveal" id="solution-title">A liquid screen that <em>adheres</em> to the windows you already have.</h2>
+            <p class="lede reveal">Built for owners of glass&#8209;heavy commercial buildings who need to cut energy without replacing a single window.</p>
+            <ul class="ticks reveal">
+              <li><span><strong>No permits.</strong> It adheres to the glass you already have.</span></li>
+              <li><span><strong>No displacement.</strong> Tenants stay; contracts stay.</span></li>
+              <li><span><strong>No new glass.</strong> Keep the frames and panes you have.</span></li>
+              <li><span><strong>20–30% of the cost</strong> of an advanced&#8209;glazing replacement (company estimate).</span></li>
+            </ul>
+          </div>
+          <figure class="reveal" style="margin:0">
+            <div class="solution__media">
+              <img src="assets/img/install-housezero.jpg" alt="A team member fitting a black-framed Liquafilm screen to the inside of an existing timber window." width="1600" height="1064" loading="lazy">
+            </div>
+            <figcaption class="caption"><span>— <strong>Liquafilm Gen&#8209;2</strong></span><span>Installed onto an existing window</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TECHNOLOGY / DEMO ================= -->
+    <section class="section theme-ink" id="technology" aria-labelledby="tech-title">
+      <div class="wrap">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow reveal"><span class="eyebrow__num">04</span> Three controls, one screen</p>
+            <h2 class="display display--lg reveal" id="tech-title">One screen. <em>Three independent controls.</em></h2>
+          </div>
+          <p class="lede reveal">For the first time, a single technology adjusts the <strong>intensity</strong>, <strong>distribution</strong> and <strong>spectrum</strong> of transmitted sunlight — each on its own. We call it universal solar configurability. Move the sliders to see what it means for a room.</p>
+        </div>
+
+        <div class="demo reveal" id="demo">
+          <div class="demo__stage">
+            <div class="pane">
+              <div class="pane__glass">
+                <img class="pane__view" src="assets/img/web/nyc-midtown-skyscrapers-lookup.jpg" alt="Looking up at glass skyscrapers against a bright, cloudy sky, as seen through the window." loading="lazy">
+                <div class="pane__heat" aria-hidden="true"></div>
+                <div class="pane__tint" aria-hidden="true"></div>
+                <div class="pane__frost" aria-hidden="true"></div>
+                <div class="pane__dim" aria-hidden="true"></div>
+                <div class="pane__flow" aria-hidden="true"></div>
+                <div class="pane__hud" aria-hidden="true">
+                  <span class="hud-pill" id="pane-state"><i></i><span id="pane-state-text">Holding · 0 W</span></span>
+                  <span class="hud-pill">Illustrative model</span>
+                </div>
+              </div>
+              <div class="pane__meters">
+                <div class="meter" id="m-vis">
+                  <div class="meter__label">Daylight in</div>
+                  <div class="meter__value"><b>86</b><small>%</small></div>
+                  <div class="meter__bar"><span></span></div>
+                </div>
+                <div class="meter meter--heat" id="m-heat">
+                  <div class="meter__label">Solar heat in</div>
+                  <div class="meter__value"><b>86</b><small>%</small></div>
+                  <div class="meter__bar"><span></span></div>
+                </div>
+                <div class="meter" id="m-view">
+                  <div class="meter__label">View clarity</div>
+                  <div class="meter__value"><b>100</b><small>%</small></div>
+                  <div class="meter__bar"><span></span></div>
+                </div>
+                <div class="meter meter--power">
+                  <div class="meter__label">Power to hold</div>
+                  <div class="meter__value">0<small>W</small></div>
+                  <div class="meter__bar"><span style="width:0"></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls">
+            <div class="controls__head">
+              <span class="controls__title">Set the window</span>
+              <span class="mono" style="color:var(--on-ink-faint)">Presets</span>
+            </div>
+            <div class="presets" role="group" aria-label="Presets">
+              <button class="preset" type="button" data-preset="0,0,0" aria-pressed="true">Clear</button>
+              <button class="preset" type="button" data-preset="0,0,100" aria-pressed="false">Block heat</button>
+              <button class="preset" type="button" data-preset="0,100,0" aria-pressed="false">Privacy</button>
+              <button class="preset" type="button" data-preset="70,0,0" aria-pressed="false">Dim</button>
+              <button class="preset" type="button" data-preset="45,60,100" aria-pressed="false">All three</button>
+            </div>
+
+            <svg class="rays" viewBox="0 0 360 104" aria-hidden="true" focusable="false">
+              <circle cx="30" cy="52" r="19" fill="#fdb92e"/>
+              <line x1="52" y1="40" x2="160" y2="40" stroke="#ff7a45" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="52" y1="52" x2="160" y2="52" stroke="#fdb92e" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="52" y1="64" x2="160" y2="64" stroke="#a8e05f" stroke-width="2.2" stroke-linecap="round"/>
+              <g id="rays-out">
+                <line class="ray ray-ir" data-k="-2" data-y="40" x1="188" y1="40" x2="350" y2="40" stroke="#ff7a45" stroke-width="2" stroke-linecap="round"/>
+                <line class="ray ray-ir" data-k="-1" data-y="40" x1="188" y1="40" x2="350" y2="40" stroke="#ff7a45" stroke-width="2" stroke-linecap="round"/>
+                <line class="ray ray-ir" data-k="0" data-y="40" x1="188" y1="40" x2="350" y2="40" stroke="#ff7a45" stroke-width="2" stroke-linecap="round"/>
+                <line class="ray ray-ir" data-k="1" data-y="40" x1="188" y1="40" x2="350" y2="40" stroke="#ff7a45" stroke-width="2" stroke-linecap="round"/>
+                <line class="ray ray-ir" data-k="2" data-y="40" x1="188" y1="40" x2="350" y2="40" stroke="#ff7a45" stroke-width="2" stroke-linecap="round"/>
+                <line class="ray ray-vis1" data-k="-2" data-y="52" x1="188" y1="52" x2="350" y2="52" stroke="#fdb92e" stroke-width="2" stroke-linecap="round"/>
+                <line class="ray ray-vis1" data-k="-1" data-y="52" x1="188" y1="52" x2="350" y2="52" stroke="#fdb92e" stroke-width="2" stroke-linecap="round"/>
+                <line class="ray ray-vis1" data-k="0" data-y="52" x1="188" y1="52" x2="350" y2="52" stroke="#fdb92e" stroke-width="2" stroke-linecap="round"/>
+                <line class="ray ray-vis1" data-k="1" data-y="52" x1="188" y1="52" x2="350" y2="52" stroke="#fdb92e" stroke-width="2" stroke-linecap="round"/>
+                <line class="ray ray-vis1" data-k="2" data-y="52" x1="188" y1="52" x2="350" y2="52" stroke="#fdb92e" stroke-width="2" stroke-linecap="round"/>
+                <line class="ray ray-vis2" data-k="-2" data-y="64" x1="188" y1="64" x2="350" y2="64" stroke="#a8e05f" stroke-width="2" stroke-linecap="round"/>
+                <line class="ray ray-vis2" data-k="-1" data-y="64" x1="188" y1="64" x2="350" y2="64" stroke="#a8e05f" stroke-width="2" stroke-linecap="round"/>
+                <line class="ray ray-vis2" data-k="0" data-y="64" x1="188" y1="64" x2="350" y2="64" stroke="#a8e05f" stroke-width="2" stroke-linecap="round"/>
+                <line class="ray ray-vis2" data-k="1" data-y="64" x1="188" y1="64" x2="350" y2="64" stroke="#a8e05f" stroke-width="2" stroke-linecap="round"/>
+                <line class="ray ray-vis2" data-k="2" data-y="64" x1="188" y1="64" x2="350" y2="64" stroke="#a8e05f" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <rect id="rays-pane" x="160" y="10" width="28" height="84" rx="3" fill="#d4eda0" stroke="#f3f0e7" stroke-opacity=".6" stroke-width="1.2"/>
+            </svg>
+
+            <div class="knob">
+              <div class="knob__row">
+                <label class="knob__name" for="knob-dim"><b>Dim.</b><span class="mono">01 — Intensity</span></label>
+                <output class="knob__out" id="out-dim" for="knob-dim">0%</output>
+              </div>
+              <input class="range" id="knob-dim" type="range" min="0" max="100" step="1" value="0">
+              <p class="knob__desc">Bright to dark, while keeping a clear view.</p>
+            </div>
+            <div class="knob">
+              <div class="knob__row">
+                <label class="knob__name" for="knob-blur"><b>Blur.</b><span class="mono">02 — Distribution</span></label>
+                <output class="knob__out" id="out-blur" for="knob-blur">0%</output>
+              </div>
+              <input class="range" id="knob-blur" type="range" min="0" max="100" step="1" value="0">
+              <p class="knob__desc">Diffuse daylight for privacy — without going dark.</p>
+            </div>
+            <div class="knob">
+              <div class="knob__row">
+                <label class="knob__name" for="knob-filter"><b>Filter.</b><span class="mono">03 — Spectrum</span></label>
+                <output class="knob__out" id="out-filter" for="knob-filter">0%</output>
+              </div>
+              <input class="range" id="knob-filter" type="range" min="0" max="100" step="1" value="0">
+              <p class="knob__desc">Block infrared heat while still welcoming visible daylight.</p>
+            </div>
+
+            <div class="spectrum">
+              <div class="spectrum__head">
+                <span class="mono">Transmitted sunlight</span>
+                <span class="mono">Wavelength, not to scale</span>
+              </div>
+              <svg id="spectrum-svg" viewBox="0 0 360 118" role="img" aria-label="Solar spectrum from 300 to 2,500 nanometers; the filled area shows how much sunlight passes through the window at the current setting.">
+                <defs>
+                  <linearGradient id="visGrad" x1="0" x2="1" gradientUnits="objectBoundingBox">
+                    <stop offset="0" stop-color="#7b5cff"/>
+                    <stop offset=".2" stop-color="#3fa9ff"/>
+                    <stop offset=".42" stop-color="#6bdc6b"/>
+                    <stop offset=".62" stop-color="#ffe14d"/>
+                    <stop offset=".8" stop-color="#ff9d3a"/>
+                    <stop offset="1" stop-color="#ff4d3a"/>
+                  </linearGradient>
+                  <linearGradient id="nirGrad" x1="0" x2="1">
+                    <stop offset="0" stop-color="#ff5a36" stop-opacity=".85"/>
+                    <stop offset="1" stop-color="#ff7a45" stop-opacity=".35"/>
+                  </linearGradient>
+                </defs>
+                <rect x="22" y="14" width="128" height="88" fill="rgba(243,240,231,.04)"/>
+                <line x1="22" y1="14" x2="22" y2="102" stroke="rgba(243,240,231,.14)" stroke-dasharray="2 3"/>
+                <line x1="150" y1="14" x2="150" y2="102" stroke="rgba(243,240,231,.14)" stroke-dasharray="2 3"/>
+                <path id="sp-incident" fill="none" stroke="rgba(243,240,231,.35)" stroke-width="1" stroke-dasharray="2 2"/>
+                <path id="sp-uv" fill="#7b5cff" fill-opacity=".45"/>
+                <path id="sp-vis" fill="url(#visGrad)"/>
+                <path id="sp-nir" fill="url(#nirGrad)"/>
+                <g class="axis">
+                  <line x1="0" y1="102" x2="360" y2="102" stroke="rgba(243,240,231,.2)"/>
+                  <text x="11" y="9" text-anchor="middle">UV</text>
+                  <text x="86" y="9" text-anchor="middle">VISIBLE</text>
+                  <text x="255" y="9" text-anchor="middle">NEAR-INFRARED · HEAT</text>
+                  <text x="22" y="114" text-anchor="middle">380</text>
+                  <text x="150" y="114" text-anchor="middle">780</text>
+                  <text x="238" y="114" text-anchor="middle">1500</text>
+                  <text x="360" y="114" text-anchor="end">2,500 nm</text>
+                </g>
+              </svg>
+            </div>
+            <p class="visually-hidden" aria-live="polite" id="demo-live"></p>
+          </div>
+        </div>
+        <p class="demo-note">Illustrative model for explanation only — values are not measured performance data. Real switching takes under a minute; it's sped up here.</p>
+
+        <p class="dims-intro reveal">How many properties of sunlight can a window control, independently?</p>
+        <div class="dims">
+          <article class="dim-card reveal">
+            <div class="dim-card__label"><b>0D</b><span class="mono">Static glazing · 0 controls</span></div>
+            <svg viewBox="0 0 220 150" aria-hidden="true">
+              <g stroke="rgba(243,240,231,.25)" stroke-width="1.5" fill="none" stroke-linecap="round">
+                <path d="M110 90V18"/><path d="M110 90 40 130"/><path d="M110 90l70 40"/>
+              </g>
+              <circle cx="110" cy="90" r="6" fill="#f3f0e7"/>
+              <g font-family="Geist Mono, monospace" font-size="9" letter-spacing=".08em" fill="rgba(243,240,231,.45)">
+                <text x="116" y="22">INTENSITY</text><text x="4" y="146">DISTRIBUTION</text><text x="150" y="146">SPECTRUM</text>
+              </g>
+            </svg>
+            <p>Tints and low&#8209;e coatings: one optical state, fixed at the factory.</p>
+          </article>
+          <article class="dim-card reveal" style="--d:.08s">
+            <div class="dim-card__label"><b>1D</b><span class="mono">Smart glass · 1 control</span></div>
+            <svg viewBox="0 0 220 150" aria-hidden="true">
+              <g stroke="rgba(243,240,231,.25)" stroke-width="1.5" fill="none" stroke-linecap="round">
+                <path d="M110 90 40 130"/><path d="M110 90l70 40"/>
+              </g>
+              <path d="M110 90V18" stroke="#f3f0e7" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="110" cy="90" r="6" fill="#f3f0e7"/>
+              <g font-family="Geist Mono, monospace" font-size="9" letter-spacing=".08em" fill="rgba(243,240,231,.45)">
+                <text x="116" y="22" fill="#f3f0e7">INTENSITY</text><text x="4" y="146">DISTRIBUTION</text><text x="150" y="146">SPECTRUM</text>
+              </g>
+            </svg>
+            <p>Electrochromic, liquid&#8209;crystal and suspended&#8209;particle glass tune one property — or couple two together.</p>
+          </article>
+          <article class="dim-card dim-card--hero reveal" style="--d:.16s">
+            <div class="dim-card__label"><b>3D</b><span class="mono">Liquafilm · 3 controls</span></div>
+            <svg viewBox="0 0 220 150" aria-hidden="true">
+              <path d="M110 18 40 130h140z" fill="rgba(138,250,81,.12)"/>
+              <g stroke="#8afa51" stroke-width="3" fill="none" stroke-linecap="round">
+                <path d="M110 90V18"/><path d="M110 90 40 130"/><path d="M110 90l70 40"/>
+              </g>
+              <circle cx="110" cy="90" r="6" fill="#8afa51"/>
+              <g font-family="Geist Mono, monospace" font-size="9" letter-spacing=".08em" fill="#8afa51">
+                <text x="116" y="22">INTENSITY</text><text x="4" y="146">DISTRIBUTION</text><text x="150" y="146">SPECTRUM</text>
+              </g>
+            </svg>
+            <p>Intensity, distribution and spectrum, each tuned independently with nothing but flows of liquid.</p>
+          </article>
+        </div>
+
+        <figure class="quote reveal">
+          <blockquote>The holy grail for saving building energy.</blockquote>
+          <figcaption>— Senior Advisor, Lawrence Berkeley National Laboratory</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="section theme-paper" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow reveal"><span class="eyebrow__num">05</span> How it works</p>
+            <h2 class="display display--lg reveal" id="how-title">Built on a simple discovery: <em>liquids can steer sunlight.</em></h2>
+          </div>
+          <p class="lede reveal">Liquafilm grows out of years of peer&#8209;reviewed research on fluidic windows, inspired by the color&#8209;changing skins of squid, krill and crabs. The core finding: flowing liquids can control the intensity, distribution and spectrum of light. It's now covered by <strong>10 granted or pending patents</strong>.</p>
+        </div>
+
+        <div class="steps">
+          <article class="step reveal">
+            <span class="mono">01</span>
+            <svg class="step__icon" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+              <rect x="10" y="6" width="26" height="44" rx="2" stroke="currentColor" stroke-width="1.6"/>
+              <rect x="20" y="10" width="26" height="40" rx="2" fill="#8afa51" fill-opacity=".35" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M16 28h-8m4-4-4 4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3>Adhere</h3>
+            <p>A thin fluidic screen adheres to the glass you already have. No new frames, no new glass, no permits.</p>
+          </article>
+          <article class="step reveal" style="--d:.08s">
+            <span class="mono">02</span>
+            <svg class="step__icon" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+              <rect x="8" y="8" width="40" height="40" rx="3" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M8 20h40M8 32h40" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 3"/>
+              <path d="M8 32h40v13a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z" fill="#8afa51" fill-opacity=".45"/>
+              <path d="M28 14c-3 4-4.5 6.2-4.5 8a4.5 4.5 0 0 0 9 0c0-1.8-1.5-4-4.5-8z" fill="currentColor"/>
+            </svg>
+            <h3>Flow</h3>
+            <p>Water&#8209;based fluids move in and out of thin internal cavities to dim, blur or filter incoming sunlight.</p>
+          </article>
+          <article class="step reveal" style="--d:.16s">
+            <span class="mono">03</span>
+            <svg class="step__icon" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+              <circle cx="28" cy="28" r="20" stroke="currentColor" stroke-width="1.6"/>
+              <text x="28" y="33" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="17" fill="currentColor">0W</text>
+              <path d="M28 4v5M28 47v5M4 28h5M47 28h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <h3>Hold</h3>
+            <p>Once a state is set it holds with zero power. Switching to a new one takes under a minute.</p>
+          </article>
+        </div>
+
+        <div class="spec-strip reveal">
+          <div><b>100×75</b><span>cm Gen&#8209;2 prototype</span></div>
+          <div><b>&lt;1 min</b><span>Switch speed</span></div>
+          <div><b>0 W</b><span>To hold a state</span></div>
+          <div><b>H₂O</b><span>Water&#8209;based fluids</span></div>
+          <div><b>10</b><span>Patents granted or pending</span></div>
+        </div>
+
+        <figure class="figure-card reveal">
+          <figcaption>
+            <p class="mono" style="color:var(--accent);margin-bottom:12px">From the lab</p>
+            <h3>Unlocking the ability to <em style="font-style:italic">universally</em> manipulate sunlight.</h3>
+            <p>Prototype cells imaged in visible and near&#8209;infrared light, tuned across intensity, privacy and spectrum — the first “3D” optical control system.</p>
+          </figcaption>
+          <a href="assets/img/research-figure-3d.jpg" target="_blank" rel="noopener" aria-label="Open the research figure full size"><img src="assets/img/research-figure-3d.jpg" alt="Research figure comparing existing 0D and 1D systems with Liquafilm as the first 3D system, with grids of test cells showing intensity, privacy and spectrum tuning in visible and near-infrared images." width="2400" height="1217" loading="lazy"></a>
+        </figure>
+
+        <div class="evidence">
+          <div class="evidence__stats reveal">
+            <p class="mono evidence__kicker">Peer&#8209;reviewed results · PNAS, 2023</p>
+            <div class="evidence__grid">
+              <div><b>95%</b><span>Modulation of total solar intensity, 250–2,500 nm</span></div>
+              <div><b>70%</b><span>Modulation of near&#8209;infrared absorption, 740–2,500 nm</span></div>
+              <div><b>&gt;43%</b><span>Modeled annual energy savings over existing technologies</span></div>
+            </div>
+            <p class="evidence__cite">Kay, Jakubiec, Katrycz &amp; Hatton, “Multilayered optofluidics for sustainable buildings,” <em>PNAS</em> 120 (2023). Stacked millimeter&#8209;scale channels of digitally controlled, water&#8209;based solutions.</p>
+          </div>
+          <div class="reveal" style="--d:.08s">
+            <p class="mono evidence__kicker">Selected publications</p>
+            <ol class="pubs">
+              <li><a href="https://doi.org/10.1073/pnas.2535522123" target="_blank" rel="noopener"><span class="pubs__venue">PNAS · 2026</span><span class="pubs__title">Indoor thermoregulatory homeostasis using hydrodynamic instability</span><span class="pubs__auth">Kay, Cocks, Katrycz, Jakubiec, Wilborn, Omair, Aizenberg, Hatton</span></a></li>
+              <li><a href="https://doi.org/10.1073/pnas.2534717123" target="_blank" rel="noopener"><span class="pubs__venue">PNAS · 2026</span><span class="pubs__title">Self&#8209;regulated dual&#8209;mode solar energy harvesting</span><span class="pubs__auth">Kay, Omair, Aizenberg</span></a></li>
+              <li><a href="https://doi.org/10.1073/pnas.2210351120" target="_blank" rel="noopener"><span class="pubs__venue">PNAS · 2023</span><span class="pubs__title">Multilayered optofluidics for sustainable buildings</span><span class="pubs__auth">Kay, Jakubiec, Katrycz, Hatton</span></a></li>
+              <li><a href="https://doi.org/10.1038/s41467-022-31527-6" target="_blank" rel="noopener"><span class="pubs__venue">Nature Communications · 2022</span><span class="pubs__title">Decapod&#8209;inspired pigment modulation for active building facades</span><span class="pubs__auth">Kay, Katrycz, Nitièma, Jakubiec, Hatton</span></a></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COMPARE ================= -->
+    <section class="section theme-cream" id="compare" aria-labelledby="compare-title">
+      <div class="wrap">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow reveal"><span class="eyebrow__num">06</span> Against the field</p>
+            <h2 class="display display--lg reveal" id="compare-title">Other smart glass gives you one control, or two tangled together. <em>We give you three.</em></h2>
+          </div>
+          <p class="lede reveal">Other approaches trade one property against another — or demand a full window replacement to get there.</p>
+        </div>
+
+        <div class="compare-wrap reveal" tabindex="0" role="region" aria-label="Comparison table: Liquafilm versus other smart-window technologies">
+          <table class="compare">
+            <caption class="visually-hidden">Capabilities of Liquafilm compared with electrochromic, liquid-crystal and suspended-particle smart glass.</caption>
+            <thead>
+              <tr>
+                <th scope="col"><span class="visually-hidden">Capability</span></th>
+                <th scope="col" class="is-us"><span class="mono">Liquafilm</span><small>Retrofit screen</small></th>
+                <th scope="col"><span class="mono">Electrochromic</span><small>e.g., SageGlass</small></th>
+                <th scope="col"><span class="mono">Liquid crystal</span><small>e.g., switchable privacy glass</small></th>
+                <th scope="col"><span class="mono">Suspended particle</span><small>e.g., Gauzy SPD</small></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Independent dimming</th>
+                <td class="is-us"><span class="mark mark--yes" role="img" aria-label="Yes"></span></td>
+                <td><span class="mark mark--yes" role="img" aria-label="Yes"></span></td>
+                <td><span class="mark mark--coupled" role="img" aria-label="Coupled with privacy"></span></td>
+                <td><span class="mark mark--coupled" role="img" aria-label="Coupled with privacy"></span></td>
+              </tr>
+              <tr>
+                <th scope="row">Independent privacy (blur)</th>
+                <td class="is-us"><span class="mark mark--yes" role="img" aria-label="Yes"></span></td>
+                <td><span class="mark mark--no" role="img" aria-label="No"></span></td>
+                <td><span class="mark mark--coupled" role="img" aria-label="Coupled with dimming"></span></td>
+                <td><span class="mark mark--coupled" role="img" aria-label="Coupled with dimming"></span></td>
+              </tr>
+              <tr>
+                <th scope="row">Independent heat (infrared) control</th>
+                <td class="is-us"><span class="mark mark--yes" role="img" aria-label="Yes"></span></td>
+                <td><span class="mark mark--no" role="img" aria-label="No"></span></td>
+                <td><span class="mark mark--no" role="img" aria-label="No"></span></td>
+                <td><span class="mark mark--no" role="img" aria-label="No"></span></td>
+              </tr>
+              <tr>
+                <th scope="row">Zero power to hold a state</th>
+                <td class="is-us"><span class="mark mark--yes" role="img" aria-label="Yes"></span></td>
+                <td><span class="mark mark--no" role="img" aria-label="No"></span></td>
+                <td><span class="mark mark--no" role="img" aria-label="No"></span></td>
+                <td><span class="mark mark--no" role="img" aria-label="No"></span></td>
+              </tr>
+              <tr>
+                <th scope="row">Retrofittable add&#8209;on</th>
+                <td class="is-us"><span class="mark mark--yes" role="img" aria-label="Yes"></span></td>
+                <td><span class="mark mark--no" role="img" aria-label="No"></span></td>
+                <td><span class="mark mark--no" role="img" aria-label="No"></span></td>
+                <td><span class="mark mark--yes" role="img" aria-label="Yes"></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="compare-hint" aria-hidden="true">Swipe the table sideways to compare →</p>
+        <div class="compare-legend" aria-hidden="true">
+          <span><i class="mark mark--yes"></i> Yes</span>
+          <span><i class="mark mark--coupled"></i> Dimming &amp; privacy coupled</span>
+          <span><i class="mark mark--no"></i> No</span>
+          <span class="compare-legend__note">Capabilities as assessed by Liquafilm.</span>
+        </div>
+
+        <div class="vs-notes">
+          <p class="reveal"><strong>Electrochromic</strong> dims — but it's a full window replacement that can't tune spectrum.</p>
+          <p class="reveal" style="--d:.08s"><strong>Liquid crystal</strong> blurs — but can't dim independently.</p>
+          <p class="reveal" style="--d:.16s"><strong>Suspended particle</strong> is retrofittable — but needs standing power and offers no independent privacy or heat control.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PILOT + ROADMAP ================= -->
+    <section class="section theme-ink" id="pilot" aria-labelledby="pilot-title">
+      <div class="wrap">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow reveal"><span class="eyebrow__num">07</span> First pilot · Harvard HouseZero</p>
+            <h2 class="display display--lg reveal" id="pilot-title">Tested in the field, <em>in an occupied building.</em></h2>
+          </div>
+          <p class="lede reveal">Our first commercial&#8209;scale, long&#8209;term pilot is complete: Liquafilm ran at Harvard HouseZero in Cambridge, Massachusetts, a lived&#8209;in and fully instrumented research building. Harvard SEAS reports the team is also partnering with the Graduate School of Design to test Liquafilm in real houses.<sup class="fn"><a href="#src-10" aria-label="Source 10">10</a></sup></p>
+        </div>
+
+        <div class="pilot">
+          <article class="pilot__main reveal">
+            <img src="assets/img/install-housezero.jpg" alt="A team member fitting a black-framed Liquafilm screen to a window at Harvard HouseZero." width="1600" height="1064" loading="lazy">
+            <span class="mono" style="color:var(--lime-bright)">Harvard HouseZero · Cambridge, MA</span>
+            <h3>A living laboratory for net&#8209;positive buildings.</h3>
+            <p>HouseZero is the headquarters of Harvard's Center for Green Buildings and Cities. It's a pre&#8209;1940s house retrofitted to target near&#8209;zero heating and cooling energy, 100% natural ventilation and no electric lighting by day.<sup class="fn"><a href="#src-11" aria-label="Source 11">11</a></sup></p>
+          </article>
+          <div class="pilot__side">
+            <figure class="pilot__photo reveal" style="margin:0">
+              <img src="assets/img/install-team.jpg" alt="Two team members lifting a Liquafilm screen into place against a window at HouseZero." width="1600" height="1064" loading="lazy">
+            </figure>
+            <div class="metrics reveal">
+              <div class="metric"><div><span class="mono">Metric 01</span><br><b>Heating &amp; cooling energy</b></div><span class="status">Monitored</span></div>
+              <div class="metric"><div><span class="mono">Metric 02</span><br><b>Daylighting</b></div><span class="status">Monitored</span></div>
+              <div class="metric"><div><span class="mono">Metric 03</span><br><b>Human comfort</b></div><span class="status">Monitored</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="housezero-facts reveal" aria-label="About HouseZero">
+          <div><b>~300</b><span>Embedded sensors</span></div>
+          <div><b>17M</b><span>Data points logged a day</span></div>
+          <div><b>100%</b><span>Daylight target: no electric light by day</span></div>
+          <div><b>2018</b><span>Opened as a living laboratory</span></div>
+        </div>
+        <div class="sources">
+          <span class="mono">Sources</span>
+          <ol start="10">
+            <li id="src-10">Harvard SEAS, <a href="https://seas.harvard.edu/news/window-heating-and-cooling" target="_blank" rel="noopener">“A Window into Heating and Cooling”</a> (Feb 2026).</li>
+            <li id="src-11">Harvard Center for Green Buildings and Cities, <a href="https://harvardcgbc.org/housezero/" target="_blank" rel="noopener">HouseZero</a>; Harvard Gazette, <a href="https://news.harvard.edu/gazette/story/2018/12/harvards-housezero-opens-as-living-lab-with-ambitious-energy-goals/" target="_blank" rel="noopener">“Harvard's HouseZero opens as living lab with ambitious energy goals”</a> (2018).</li>
+          </ol>
+        </div>
+
+        <div class="roadmap" aria-label="Roadmap">
+          <div class="milestone is-done reveal">
+            <div class="milestone__when">2026 · Complete</div>
+            <h4>HouseZero pilot.</h4>
+            <p>A long&#8209;term retrofit at Harvard's living lab for net&#8209;positive buildings.</p>
+          </div>
+          <div class="milestone reveal" style="--d:.06s">
+            <div class="milestone__when">Q1 2027</div>
+            <h4>Trade&#8209;show debut.</h4>
+            <p>Showing Liquafilm to the glass and façade industry.</p>
+          </div>
+          <div class="milestone reveal" style="--d:.12s">
+            <div class="milestone__when">Q3 2027</div>
+            <h4>First commercial deployment.</h4>
+            <p>Liquafilm on a working commercial building.</p>
+          </div>
+          <div class="milestone reveal" style="--d:.18s">
+            <div class="milestone__when">2028</div>
+            <h4>Full&#8209;building retrofit.</h4>
+            <p>From a working prototype today to market by 2028.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MARKET ================= -->
+    <section class="section theme-cream" id="market" aria-labelledby="market-title">
+      <div class="wrap">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow reveal"><span class="eyebrow__num">08</span> Where we're going</p>
+            <h2 class="display display--lg reveal" id="market-title">Start where the law already bites — <em>then every window.</em></h2>
+          </div>
+          <p class="lede reveal">Our beachhead is New York's glass&#8209;heavy high&#8209;rises. Next: glass&#8209;heavy buildings in every major city, mandate or not. Then new construction.</p>
+        </div>
+
+        <figure class="market-banner reveal">
+          <img src="assets/img/web/nyc-skyline-dusk-water.jpg" alt="Manhattan's skyline at dusk seen across the water, with the Empire State and Chrysler buildings lit." loading="lazy" width="2000" height="1333">
+          <figcaption><span class="status">Beachhead</span> New York City · Local Law 97</figcaption>
+        </figure>
+
+        <div class="funnel">
+          <article class="funnel__card funnel__card--first reveal">
+            <span class="mono">— First market · NYC retrofit</span>
+            <div class="funnel__value">New York.</div>
+            <p>An estimated ~4,000 NYC high&#8209;rises where glass covers more than 30% of the façade, all facing Local Law 97 (company estimate).</p>
+          </article>
+          <article class="funnel__card reveal" style="--d:.08s">
+            <span class="mono">— Expansion · Retrofits</span>
+            <div class="funnel__value">Every city.</div>
+            <p>Boston, D.C., L.A. and beyond: retrofits wherever glass&#8209;heavy buildings need to cut energy.</p>
+          </article>
+          <article class="funnel__card reveal" style="--d:.16s">
+            <span class="mono">— Next · New builds</span>
+            <div class="funnel__value">New glass.</div>
+            <p>Built into new construction, in a global flat&#8209;glass market (all end uses) projected at ~$280B by 2030.<sup class="fn"><a href="#src-12" aria-label="Source 12">12</a></sup></p>
+          </article>
+        </div>
+
+        <div class="segments reveal">
+          <div class="segment"><span class="mono">2026–28</span><h3>Commercial</h3><p>Tall, mostly&#8209;glass buildings.</p></div>
+          <div class="segment"><span class="mono">2028+</span><h3>Residential</h3><p>High&#8209;rise condos, primarily glass.</p></div>
+          <div class="segment"><span class="mono">2030+</span><h3>Agriculture</h3><p>Greenhouse spectrum tuning.</p></div>
+          <div class="segment"><span class="mono">2032+</span><h3>Automotive</h3><p>Sunroofs and windows.</p></div>
+        </div>
+        <div class="sources">
+          <span class="mono">Sources</span>
+          <ol start="12">
+            <li id="src-12">MarketsandMarkets, <a href="https://www.marketsandmarkets.com/PressReleases/flat-glass.asp" target="_blank" rel="noopener">“Flat Glass Market worth $280.64 billion by 2030”</a> (2025).</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RECOGNITION ================= -->
+    <section class="section theme-paper" id="recognition" aria-labelledby="recognition-title">
+      <div class="wrap">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow reveal"><span class="eyebrow__num">09</span> Industry &amp; recognition</p>
+            <h2 class="display display--lg reveal" id="recognition-title">Leaders in glass and façades <em>have put their support in writing.</em></h2>
+          </div>
+          <p class="lede reveal">Letters of support from AGC, Dow and Hydro's WICONA, spanning glass, sealants and façade systems. The research behind Liquafilm has earned 100+ press features and interviews.</p>
+        </div>
+
+        <div class="partners">
+          <div class="partner reveal"><span class="mono">Letter of support</span><div><div class="partner__name">AGC</div><p>AGC Processing Teplice</p></div></div>
+          <div class="partner reveal" style="--d:.06s"><span class="mono">Letter of support</span><div><div class="partner__name">Dow</div><p>Dow Europe GmbH</p></div></div>
+          <div class="partner reveal" style="--d:.12s"><span class="mono">Letter of support</span><div><div class="partner__name">WICONA</div><p>Hydro Building Systems</p></div></div>
+        </div>
+
+        <div class="numbers reveal">
+          <div><b data-count="10">10</b><span>Patents granted or pending</span></div>
+          <div><b>~<span data-count="10">10</span></b><span>Peer&#8209;reviewed papers</span></div>
+          <div><b><span data-count="100">100</span>+</b><span>Press features &amp; interviews</span></div>
+          <div><b data-count="40">40</b><span>Awards &amp; recognitions</span></div>
+          <div><b>&gt;<span data-count="15">15</span></b><span>Keynotes &amp; invited talks — MIT, Yale, Cornell</span></div>
+        </div>
+
+        <div class="support reveal">
+          <span class="mono">Research support</span>
+          <p>Seed grant from the <a href="https://salatainstitute.harvard.edu/past-seed-grant-recipients/" target="_blank" rel="noopener">Salata Institute for Climate and Sustainability</a> at Harvard (“Liquid Windows for Universal Indoor Sunlight Management”). Innovations protected by <a href="https://otd.harvard.edu/news/a-window-into-heating-and-cooling/" target="_blank" rel="noopener">Harvard's Office of Technology Development</a>, which is pursuing commercialization.</p>
+        </div>
+
+        <div class="press" style="margin-top:16px">
+          <a class="press-feature reveal" href="https://www.forbes.com/profile/raphael-kay/?list=30under30-science" target="_blank" rel="noopener">
+            <div class="press-feature__media"><img src="assets/img/team/raphael-kay.jpg" alt="Portrait of Raphael Kay in a lab, arms crossed, wearing safety glasses." width="880" height="1100" loading="lazy" style="object-position:50% 25%"></div>
+            <div class="press-feature__body">
+              <span class="mono">Forbes · 30 Under 30 — Science 2026</span>
+              <h3>Co&#8209;lead Raphael Kay was named to Forbes 30 Under 30 for the liquid&#8209;infused windows behind Liquafilm.</h3>
+              <span class="press-feature__go">Read the profile <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+          </a>
+          <div>
+            <ul class="press-list">
+              <li class="press-item"><a href="https://seas.harvard.edu/news/window-heating-and-cooling" target="_blank" rel="noopener"><span class="press-item__outlet">Harvard SEAS</span><span><span class="press-item__headline">A Window into Heating and Cooling</span><span class="press-item__date">Feb 2026</span></span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              <li class="press-item"><a href="https://salatainstitute.harvard.edu/seeking-energy-efficient-windows-harvard-lab-finds-inspiration-in-squid/" target="_blank" rel="noopener"><span class="press-item__outlet">Salata Institute</span><span><span class="press-item__headline">Seeking energy-efficient windows, Harvard lab finds inspiration in squid</span><span class="press-item__date">Apr 2024</span></span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              <li class="press-item"><a href="https://www.fastcompany.com/90863288/liquid-windows-could-be-the-answer-to-more-sustainable-buildings" target="_blank" rel="noopener"><span class="press-item__outlet">Fast Company</span><span><span class="press-item__headline">‘Liquid windows’ could be the answer to more sustainable buildings</span><span class="press-item__date">2023</span></span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              <li class="press-item"><a href="https://spectrum.ieee.org/building-energy-saving-ideas" target="_blank" rel="noopener"><span class="press-item__outlet">IEEE Spectrum</span><span><span class="press-item__headline">Chameleon Skins Slash Building Energy Use</span><span class="press-item__date">Feb 2023</span></span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              <li class="press-item"><a href="https://arstechnica.com/science/2023/02/squid-skin-inspires-novel-liquid-windows-for-greater-energy-savings/" target="_blank" rel="noopener"><span class="press-item__outlet">Ars Technica</span><span><span class="press-item__headline">Squid skin inspires novel “liquid windows” for greater energy savings</span><span class="press-item__date">Feb 2023</span></span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              <li class="press-item"><a href="https://www.bloomberg.com/news/articles/2022-08-31/krill-yes-krill-know-a-few-things-about-green-building" target="_blank" rel="noopener"><span class="press-item__outlet">Bloomberg</span><span><span class="press-item__headline">Krill (Yes, Krill) Know a Few Things About Green Building</span><span class="press-item__date">Aug 2022</span></span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              <li class="press-item"><a href="https://www.nature.com/articles/d41586-022-02095-y" target="_blank" rel="noopener"><span class="press-item__outlet">Nature</span><span><span class="press-item__headline">Sea creatures’ sun shades inspire low-cost ‘smart’ windows</span><span class="press-item__date">Aug 2022</span></span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            </ul>
+            <p class="mono outlets__label">Also covered by</p>
+            <div class="outlets">
+              <span>CBC</span>
+              <span>New Atlas</span>
+              <span>Interesting Engineering</span>
+              <span>Anthropocene</span>
+              <span>ASME</span>
+              <span class="mono">+ many more</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TEAM ================= -->
+    <section class="section theme-cream" id="team" aria-labelledby="team-title">
+      <div class="wrap">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow reveal"><span class="eyebrow__num">10</span> Behind Liquafilm</p>
+            <h2 class="display display--lg reveal" id="team-title">Built at Harvard, <em>advised across science, business and glass.</em></h2>
+          </div>
+          <p class="lede reveal">We're trained in architecture, materials science and engineering, and we build at Harvard. Our advisors come from the glass industry, the Wyss Institute and Harvard.</p>
+        </div>
+
+        <div class="leads">
+          <article class="lead reveal">
+            <div class="lead__photo"><img src="assets/img/team/raphael-kay.jpg" alt="Portrait of Raphael Kay in a lab, arms crossed, wearing safety glasses." width="880" height="1100" loading="lazy"></div>
+            <div class="lead__body">
+              <span class="mono">— Project co&#8209;lead</span>
+              <h3>Raphael Kay</h3>
+              <p>PhD candidate in materials science and mechanical engineering at Harvard SEAS, in Joanna Aizenberg's lab. Trained as an architect at the University of Toronto, where his research on squid&#8209; and krill&#8209;inspired liquid windows began. Named to Forbes 30 Under 30 in Science, 2026.</p>
+              <div class="lead__links"><a href="https://www.raphaelkay.com" target="_blank" rel="noopener">raphaelkay.com</a><a href="https://seas.harvard.edu/news/window-heating-and-cooling" target="_blank" rel="noopener">Harvard SEAS profile</a><a href="https://www.forbes.com/profile/raphael-kay/?list=30under30-science" target="_blank" rel="noopener">Forbes</a></div>
+            </div>
+          </article>
+          <article class="lead reveal" style="--d:.08s">
+            <div class="lead__photo"><img src="assets/img/team/richard-ding.jpg" alt="Portrait of Richard Ding smiling against a light background." width="880" height="1100" loading="lazy"></div>
+            <div class="lead__body">
+              <span class="mono">— Project co&#8209;lead</span>
+              <h3>Richard Ding</h3>
+              <p>Research Fellow at Harvard. An engineer working across microfluidics, optics, soft robotics and dynamic modeling, focused on low&#8209;cost, scalable hardware. He works with Raphael Kay on fluidic technologies for sustainable buildings and energy management.</p>
+              <div class="lead__links"><a href="https://richardding.ca/" target="_blank" rel="noopener">richardding.ca</a></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="people-head reveal"><span class="mono">Advisors &amp; team</span></div>
+        <div class="people">
+          <div class="person reveal"><img src="assets/img/team/joanna-aizenberg.jpg" alt="" width="360" height="360" loading="lazy"><div><b>Joanna Aizenberg</b><span class="person__role">Technical advisor</span><span class="person__title">Amy Smith Berylson Professor of Materials Science, Harvard SEAS</span></div></div>
+          <div class="person reveal" style="--d:0.04s"><img src="assets/img/team/emily-stoler.jpg" alt="" width="360" height="360" loading="lazy"><div><b>Emily Stoler</b><span class="person__role">Technical advisor</span><span class="person__title">Principal Scientist, Sustainable Materials, Wyss Institute</span></div></div>
+          <div class="person reveal" style="--d:0.08s"><img src="assets/img/team/jack-alvarenga.jpg" alt="" width="360" height="360" loading="lazy"><div><b>Jack Alvarenga</b><span class="person__role">Tech team</span><span class="person__title">Staff Scientist, Harvard SEAS</span></div></div>
+          <div class="person reveal" style="--d:0.12s"><img src="assets/img/team/chris-petty.jpg" alt="" width="360" height="360" loading="lazy"><div><b>Chris Petty</b><span class="person__role">Business advisor</span><span class="person__title">Director of Business Development, Harvard OTD</span></div></div>
+          <div class="person reveal" style="--d:0.16s"><img src="assets/img/team/sydney-gladman.jpg" alt="" width="360" height="360" loading="lazy"><div><b>Sydney Gladman</b><span class="person__role">Business advisor</span><span class="person__title">Harvard</span></div></div>
+          <div class="person reveal" style="--d:0.20s"><img src="assets/img/team/ally-chang.jpg" alt="" width="360" height="360" loading="lazy"><div><b>Ally Chang</b><span class="person__role">Business advisor</span><span class="person__title">Senior Business Development Director, Wyss Institute</span></div></div>
+          <div class="person reveal" style="--d:0.24s"><span class="person__mono" aria-hidden="true">MG</span><div><b>Matyas Gutai</b><span class="person__role">Industry advisor</span><span class="person__title">Co&#8209;founder, Water&#8209;filled Glass (WFG); Loughborough University</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VISION + CONTACT ================= -->
+    <section class="section theme-ink" id="vision" aria-labelledby="vision-title">
+      <div class="wrap">
+        <p class="eyebrow reveal"><span class="eyebrow__num">11</span> Vision · Liquid flow in buildings</p>
+        <h2 class="display display--lg reveal" id="vision-title" style="max-width:18ch">We already flow liquids through ceilings, beams and floors. <em>Windows are next.</em></h2>
+
+        <div class="vision">
+          <figure class="reveal"><img src="assets/img/web/vision-ceiling-pipes.jpg" alt="Bundles of metal pipes running beneath a ceiling, crossed by black steel braces." loading="lazy" width="900" height="1351"><figcaption>Ceilings &amp; beams</figcaption></figure>
+          <figure class="reveal" style="--d:.08s"><img src="assets/img/web/vision-floor-pipes.jpg" alt="Hundreds of closely spaced fluid pipes laid across a floor slab before it is poured." loading="lazy" width="900" height="1200"><figcaption>Floors</figcaption></figure>
+          <figure class="reveal is-next" style="--d:.16s"><img src="assets/img/lift-panel-sec.jpg" alt="Two team members lifting a frosted Liquafilm screen into place against a tall glass façade." loading="lazy" width="1600" height="898" style="object-position:62% 50%"><figcaption>Windows — next</figcaption></figure>
+        </div>
+
+        <div class="cta reveal" id="contact">
+          <p class="eyebrow" style="color:rgba(10,13,26,.72)">Get in touch</p>
+          <h2 class="display display--lg">Pilot it, build it <em>or back it.</em></h2>
+          <div class="cta__grid">
+            <a class="cta-card" href="mailto:rkay@seas.harvard.edu?subject=Liquafilm%20pilot%20inquiry">
+              <span class="mono">Building owners</span>
+              <b>Pilot Liquafilm</b>
+              <p>Glass&#8209;heavy commercial building facing a performance mandate? Let's scope a pilot.</p>
+              <span class="cta-card__go">Request a pilot <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+            <a class="cta-card" href="mailto:rkay@seas.harvard.edu?subject=Liquafilm%20partnership">
+              <span class="mono">Glass &amp; façade partners</span>
+              <b>Build it with us</b>
+              <p>Manufacturing, integration and distribution partnerships.</p>
+              <span class="cta-card__go">Start a conversation <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+            <a class="cta-card" href="mailto:rkay@seas.harvard.edu?subject=Liquafilm%20%E2%80%94%20investor%20%2F%20press%20inquiry">
+              <span class="mono">Investors &amp; press</span>
+              <b>Talk to the team</b>
+              <p>Research, interviews and where Liquafilm goes next.</p>
+              <span class="cta-card__go">Get in touch <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+          </div>
+          <div class="cta__contact">
+            <a class="cta__mail" href="mailto:rkay@seas.harvard.edu">rkay@seas.harvard.edu</a>
+            <button class="copy-btn" type="button" data-copy="rkay@seas.harvard.edu" aria-live="polite">Copy email</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <a class="wordmark" href="#top">Liquafilm<span class="wordmark__dot" aria-hidden="true"></span></a>
+          <p class="footer__tag">A window add&#8209;on that saves money and energy.</p>
+        </div>
+        <div>
+          <h2 class="footer__h">Product</h2>
+          <ul>
+            <li><a href="#solution">The add&#8209;on</a></li>
+            <li><a href="#technology">Three controls</a></li>
+            <li><a href="#how">How it works</a></li>
+            <li><a href="#compare">Compare</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer__h">Company</h2>
+          <ul>
+            <li><a href="#pilot">Pilot &amp; roadmap</a></li>
+            <li><a href="#recognition">Recognition</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer__h">Contact</h2>
+          <ul>
+            <li><a href="mailto:rkay@seas.harvard.edu">rkay@seas.harvard.edu</a></li>
+            <li>Cambridge, Massachusetts</li>
+          </ul>
+        </div>
+      </div>
+
+      <details class="credits">
+        <summary>Sources &amp; photo credits</summary>
+        <ul>
+          <li>Photography of Liquafilm prototypes, installations and team © Liquafilm.</li>
+          <li>Skyscrapers, New York — Photo by <a href="https://unsplash.com/photos/ElpnmvgK2EI" target="_blank" rel="noopener">Justin Barnett</a> on Unsplash.</li>
+          <li>Office tower at night — Photo by <a href="https://unsplash.com/photos/0JUAmZOWVsg" target="_blank" rel="noopener">Dima Ermolenko</a> on Unsplash.</li>
+          <li>Manhattan skyline at dusk — Photo by <a href="https://unsplash.com/photos/5wDq-27_zKI" target="_blank" rel="noopener">Uran Wang</a> on Unsplash.</li>
+          <li>Pipes beneath a ceiling — Photo by <a href="https://unsplash.com/photos/a-picture-of-a-building-that-has-some-pipes-attached-to-it-Y4pEDNRVMc0" target="_blank" rel="noopener">Aleksandra Kovacic</a> on Unsplash.</li>
+          <li>Pipes in a floor slab — Photo by <a href="https://unsplash.com/photos/abstract-pattern-of-parallel-lines-and-circles-E-u9fGSXCZM" target="_blank" rel="noopener">Sebastian Schuster</a> on Unsplash.</li>
+          <li>Statistics are cited inline with numbered sources. Performance figures for Liquafilm (energy savings, switching time, cost) are company estimates and models unless marked as peer&#8209;reviewed.</li>
+        </ul>
+      </details>
+
+      <div class="footer__bottom">
+        <span>© <span id="year">2026</span> Liquafilm. Patents granted and pending.</span>
+        <span>Developed at Harvard University.</span>
+      </div>
+      <div class="giant-mark" aria-hidden="true">Liquafilm<span>.</span></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
