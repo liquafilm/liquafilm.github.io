@@ -1,16 +1,13 @@
-// Liquafilm site script.
+// Liquafilm site script: page switching.
 //
-// 1. Page switching. The photograph and header stay in the document; only the
-//    page's <main> is swapped, so the photograph never reloads and the sheet
-//    can slide over it with plain CSS transitions. Every page is still a real
-//    HTML file: without this script the links simply load the next page.
-// 2. The contact form.
+// The photograph and header stay in the document; only the page's <main> is
+// swapped, so the photograph never reloads and the sheet can slide over it
+// with plain CSS transitions. Every page is still a real HTML file: without
+// this script the links simply load the next page.
 
 (function () {
   var root = document.documentElement;
   var SLIDE_MS = 750; // a little longer than --slide in site.css
-
-  /* ---------- Page switching ---------- */
 
   function key(url) {
     var u = new URL(url, location.href);
@@ -176,60 +173,4 @@
   if (window.fetch && window.DOMParser && window.history && history.pushState && /^https?:$/.test(location.protocol)) {
     router();
   }
-
-  /* ---------- Contact form ----------
-     With a data-endpoint the fields are posted to that form backend; without
-     one, Send opens the visitor's email app with the message filled in. */
-
-  function viaEmail(form, data) {
-    var to = form.dataset.email;
-    var lines = [
-      data.get("message"),
-      "",
-      "Name: " + data.get("name"),
-      "Email: " + data.get("email"),
-    ];
-    if (data.get("organization")) lines.push("Organization: " + data.get("organization"));
-    lines.push("I am a: " + data.get("role"));
-
-    var url =
-      "mailto:" + to +
-      "?subject=" + encodeURIComponent("Liquafilm inquiry: " + data.get("role")) +
-      "&body=" + encodeURIComponent(lines.join("\n"));
-
-    window.open(url, "_self");
-    say(form, "Your email app should now be open with the message ready to send. If nothing opened, write to " + to + ".");
-  }
-
-  function say(form, text) {
-    var status = form.querySelector("[data-status]");
-    status.textContent = text;
-    status.hidden = false;
-  }
-
-  document.addEventListener("submit", function (event) {
-    var form = event.target;
-    if (!form.matches || !form.matches("[data-contact-form]")) return;
-    event.preventDefault();
-
-    var data = new FormData(form);
-    if (data.get("_gotcha")) return;
-
-    var endpoint = form.dataset.endpoint;
-    if (!endpoint) {
-      viaEmail(form, data);
-      return;
-    }
-
-    var button = form.querySelector('button[type="submit"]');
-    button.disabled = true;
-    fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } })
-      .then(function (response) {
-        if (!response.ok) throw new Error("Form backend returned " + response.status);
-        form.reset();
-        say(form, "Thank you. Your message is on its way, and we will reply by email.");
-      })
-      .catch(function () { viaEmail(form, data); })
-      .then(function () { button.disabled = false; });
-  });
 })();
