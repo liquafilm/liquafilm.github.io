@@ -1131,8 +1131,17 @@ sup.fn a:hover { color: var(--accent); }
 .range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--ink), 0 0 0 5px var(--lime-bright); }
 .range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--ink), 0 0 0 5px var(--lime-bright); }
 
-.rays { width: 100%; height: auto; margin-top: 2px; }
-.rays .ray { transition: opacity 0.6s var(--ease); }
+.rays { width: 100%; height: auto; margin-top: 2px; overflow: hidden; }
+.rays .ray-flow { stroke-dasharray: 3 9; animation: rayFlow 0.8s linear infinite; }
+@keyframes rayFlow { to { stroke-dashoffset: -12; } }
+.rays__glow { transform-origin: 28px 62px; animation: sunPulse 3.2s ease-in-out infinite alternate; }
+@keyframes sunPulse { from { transform: scale(0.9); opacity: 0.75; } to { transform: scale(1.08); opacity: 1; } }
+.rays__label { font-family: var(--font-mono); font-size: 6.5px; letter-spacing: 0.12em; fill: rgba(243, 240, 231, 0.42); }
+.rays__label--pane text { font-size: 6px; }
+@media (prefers-reduced-motion: reduce) {
+  .rays .ray-flow { animation: none; stroke-dasharray: none; }
+  .rays__glow { animation: none; }
+}
 
 .spectrum {
   padding: 14px 0 0;

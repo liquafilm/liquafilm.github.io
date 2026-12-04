@@ -245,12 +245,109 @@
     incidentPath.setAttribute("d", areaPath(function (i) { return solar[i]; }, LMIN, LMAX));
 
     // --- Ray diagram ---------------------------------------------------------
-    var rayGroups = {
-      ir: root.querySelectorAll(".ray-ir"),
-      vis1: root.querySelectorAll(".ray-vis1"),
-      vis2: root.querySelectorAll(".ray-vis2")
-    };
-    var paneRect = root.querySelector("#rays-pane");
+    // Sun -> three liquid channels (Dim, Blur, Filter) -> room. Built here so the
+    // geometry lives in one place. Light flows along dashed strokes (CSS), and the
+    // channels fill to each slider's level, easing toward it like liquid would.
+    var SVGNS = "http://www.w3.org/2000/svg";
+    var raysSvg = root.querySelector("#rays");
+    function el(tag, attrs, parent) {
+      var n = document.createElementNS(SVGNS, tag);
+      for (var a in attrs) n.setAttribute(a, attrs[a]);
+      if (parent) parent.appendChild(n);
+      return n;
+    }
+    var PANE_X = 160, PANE_W = 36, EXIT_X = PANE_X + PANE_W;
+    var CH_TOP = 16, CH_H = 88;
+    var bands = [
+      { key: "ir", y: 44, color: "#ff7a45" },
+      { key: "vis", y: 62, color: "#fdb92e" },
+      { key: "vis", y: 80, color: "#a8e05f" }
+    ];
+    var gIn = raysSvg.querySelector("#rays-in");
+    var gBack = raysSvg.querySelector("#rays-back");
+    var gOut = raysSvg.querySelector("#rays-out");
+    var gPane = raysSvg.querySelector("#rays-pane");
+    var diffuse = raysSvg.querySelector("#rays-diffuse");
+    var N_OUT = 7;
+    bands.forEach(function (b) {
+      el("line", { x1: 48, y1: b.y, x2: PANE_X, y2: b.y, stroke: b.color, "stroke-width": 2, "stroke-linecap": "round", opacity: 0.3 }, gIn);
+      el("line", { "class": "ray-flow", x1: 48, y1: b.y, x2: PANE_X, y2: b.y, stroke: b.color, "stroke-width": 2.2, "stroke-linecap": "round" }, gIn);
+      b.out = [];
+      for (var i = 0; i < N_OUT; i++) {
+        b.out.push({
+          base: el("line", { x1: EXIT_X, y1: b.y, x2: 360, y2: b.y, stroke: b.color, "stroke-linecap": "round" }, gOut),
+          flow: el("line", { "class": "ray-flow", x1: EXIT_X, y1: b.y, x2: 360, y2: b.y, stroke: b.color, "stroke-linecap": "round" }, gOut)
+        });
+      }
+    });
+    // Infrared bouncing back off the filter liquid
+    var backBase = el("line", { x1: PANE_X, y1: 44, x2: 100, y2: 18, stroke: "#ff7a45", "stroke-width": 2, "stroke-linecap": "round", opacity: 0 }, gBack);
+    var backFlow = el("line", { "class": "ray-flow", x1: PANE_X, y1: 44, x2: 100, y2: 18, stroke: "#ff7a45", "stroke-width": 2.2, "stroke-linecap": "round", opacity: 0 }, gBack);
+    // Pane: glass outline plus three thin cavities that fill with liquid
+    el("rect", { x: PANE_X, y: 12, width: PANE_W, height: 96, rx: 4, fill: "rgba(243,240,231,.05)", stroke: "rgba(243,240,231,.45)", "stroke-width": 1 }, gPane);
+    var channels = [
+      { key: "dim", x: 163, fill: "#03040a", op: 1, edge: "rgba(243,240,231,.7)" },
+      { key: "blur", x: 175, fill: "#ebe7dc", op: 0.82, edge: "#ffffff" },
+      { key: "filter", x: 187, fill: "#84bb00", op: 0.88, edge: "#d4f57a" }
+    ];
+    channels.forEach(function (c) {
+      el("rect", { x: c.x, y: CH_TOP, width: 6, height: CH_H, rx: 3, fill: "rgba(243,240,231,.08)" }, gPane);
+      c.liquid = el("rect", { x: c.x, y: CH_TOP + CH_H, width: 6, height: 0, rx: 3, fill: c.fill, opacity: c.op, stroke: c.edge, "stroke-opacity": 0.45, "stroke-width": 0.6 }, gPane);
+      c.meniscus = el("line", { x1: c.x + 0.8, x2: c.x + 5.2, y1: CH_TOP + CH_H, y2: CH_TOP + CH_H, stroke: c.edge, "stroke-width": 1, "stroke-linecap": "round", opacity: 0 }, gPane);
+    });
+
+    function drawRays(d) {
+      var visOp = Math.max(0.05, integrate(380, 780, d) / T_CLEAR);
+      var nirOp = Math.max(0.04, integrate(780, 2500, d) / T_CLEAR);
+      var b = d.blur;
+      bands.forEach(function (band) {
+        var op = band.key === "ir" ? nirOp : visOp;
+        band.out.forEach(function (r, i) {
+          var u = (i - (N_OUT - 1) / 2) / ((N_OUT - 1) / 2); // -1 .. 1
+          var y1 = band.y + u * b * 16;                       // light leaves from across the pane
+          var ang = (u * b * 36 * Math.PI) / 180;              // and scatters into a cone
+          var len = 190;
+          var x2 = (EXIT_X + len * Math.cos(ang)).toFixed(1), y2 = (y1 + len * Math.sin(ang)).toFixed(1);
+          var w = i === (N_OUT - 1) / 2 ? 1 - 0.65 * b : 0.5 * b;
+          var sw = (2.2 - 0.8 * b).toFixed(2);
+          [r.base, r.flow].forEach(function (n) {
+            n.setAttribute("y1", y1.toFixed(1)); n.setAttribute("x2", x2); n.setAttribute("y2", y2);
+            n.setAttribute("stroke-width", sw);
+          });
+          r.base.setAttribute("opacity", (op * w * 0.3).toFixed(3));
+          r.flow.setAttribute("opacity", (op * w).toFixed(3));
+        });
+      });
+      diffuse.setAttribute("opacity", (b * 0.14 * visOp).toFixed(3));
+      backBase.setAttribute("opacity", (d.filter * 0.25).toFixed(3));
+      backFlow.setAttribute("opacity", (d.filter * 0.85).toFixed(3));
+      channels.forEach(function (c) {
+        var h = CH_H * d[c.key];
+        var top = CH_TOP + CH_H - h;
+        c.liquid.setAttribute("y", top.toFixed(1));
+        c.liquid.setAttribute("height", h.toFixed(1));
+        c.meniscus.setAttribute("y1", top.toFixed(1));
+        c.meniscus.setAttribute("y2", top.toFixed(1));
+        c.meniscus.setAttribute("opacity", h > 1 ? 0.9 : 0);
+      });
+    }
+
+    var shown = { dim: 0, blur: 0, filter: 0 };
+    var rafId = null;
+    function tickRays() {
+      var settled = true;
+      ["dim", "blur", "filter"].forEach(function (k) {
+        var diff = state[k] - shown[k];
+        if (Math.abs(diff) < 0.002) shown[k] = state[k];
+        else { shown[k] += diff * 0.1; settled = false; }
+      });
+      drawRays(shown);
+      rafId = settled ? null : requestAnimationFrame(tickRays);
+    }
+    function animateRays() {
+      if (reduceMotion) { shown.dim = state.dim; shown.blur = state.blur; shown.filter = state.filter; drawRays(shown); return; }
+      if (!rafId) rafId = requestAnimationFrame(tickRays);
+    }
 
     // --- State + rendering ---------------------------------------------------
     var state = { dim: 0, blur: 0, filter: 0 };
@@ -304,27 +401,7 @@
       visPath.setAttribute("d", areaPath(tr, 380, 780));
       nirPath.setAttribute("d", areaPath(tr, 780, LMAX));
 
-      // Rays: opacity follows band transmission, spread follows blur
-      var visOp = Math.max(0.08, visT / T_CLEAR);
-      var nirOp = Math.max(0.06, nirT / T_CLEAR);
-      function spreadRays(nodes, op) {
-        Array.prototype.forEach.call(nodes, function (n) {
-          var k = parseFloat(n.getAttribute("data-k"));
-          var y0 = parseFloat(n.getAttribute("data-y"));
-          var angle = (k * s.blur * 13 * Math.PI) / 180;
-          var len = 160;
-          n.setAttribute("x2", (188 + len * Math.cos(angle)).toFixed(1));
-          n.setAttribute("y2", (y0 + len * Math.sin(angle)).toFixed(1));
-          var fan = k === 0 ? 1 - s.blur * 0.5 : s.blur * 0.85;
-          n.style.opacity = (op * fan).toFixed(3);
-        });
-      }
-      spreadRays(rayGroups.vis1, visOp);
-      spreadRays(rayGroups.vis2, visOp);
-      spreadRays(rayGroups.ir, nirOp);
-      var paneFill = "rgba(" + Math.round(212 - 150 * s.dim) + "," + Math.round(237 - 150 * s.dim) + "," + Math.round(160 - 90 * s.dim) + "," + (0.9).toFixed(2) + ")";
-      paneRect.setAttribute("fill", paneFill);
-      paneRect.setAttribute("stroke-dasharray", s.blur > 0.02 ? "2 3" : "none");
+      animateRays();
 
       if (live) {
         live.textContent = "Daylight in " + visPct + "%. Solar heat in " + heatPct + "%. View clarity " + viewPct + "%. Power to hold: 0 watts.";

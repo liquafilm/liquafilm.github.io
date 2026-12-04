@@ -353,29 +353,34 @@
               <button class="preset" type="button" data-preset="45,60,100" aria-pressed="false">All three</button>
             </div>
 
-            <svg class="rays" viewBox="0 0 360 104" aria-hidden="true" focusable="false">
-              <circle cx="30" cy="52" r="19" fill="#fdb92e"/>
-              <line x1="52" y1="40" x2="160" y2="40" stroke="#ff7a45" stroke-width="2.2" stroke-linecap="round"/>
-              <line x1="52" y1="52" x2="160" y2="52" stroke="#fdb92e" stroke-width="2.2" stroke-linecap="round"/>
-              <line x1="52" y1="64" x2="160" y2="64" stroke="#a8e05f" stroke-width="2.2" stroke-linecap="round"/>
-              <g id="rays-out">
-                <line class="ray ray-ir" data-k="-2" data-y="40" x1="188" y1="40" x2="350" y2="40" stroke="#ff7a45" stroke-width="2" stroke-linecap="round"/>
-                <line class="ray ray-ir" data-k="-1" data-y="40" x1="188" y1="40" x2="350" y2="40" stroke="#ff7a45" stroke-width="2" stroke-linecap="round"/>
-                <line class="ray ray-ir" data-k="0" data-y="40" x1="188" y1="40" x2="350" y2="40" stroke="#ff7a45" stroke-width="2" stroke-linecap="round"/>
-                <line class="ray ray-ir" data-k="1" data-y="40" x1="188" y1="40" x2="350" y2="40" stroke="#ff7a45" stroke-width="2" stroke-linecap="round"/>
-                <line class="ray ray-ir" data-k="2" data-y="40" x1="188" y1="40" x2="350" y2="40" stroke="#ff7a45" stroke-width="2" stroke-linecap="round"/>
-                <line class="ray ray-vis1" data-k="-2" data-y="52" x1="188" y1="52" x2="350" y2="52" stroke="#fdb92e" stroke-width="2" stroke-linecap="round"/>
-                <line class="ray ray-vis1" data-k="-1" data-y="52" x1="188" y1="52" x2="350" y2="52" stroke="#fdb92e" stroke-width="2" stroke-linecap="round"/>
-                <line class="ray ray-vis1" data-k="0" data-y="52" x1="188" y1="52" x2="350" y2="52" stroke="#fdb92e" stroke-width="2" stroke-linecap="round"/>
-                <line class="ray ray-vis1" data-k="1" data-y="52" x1="188" y1="52" x2="350" y2="52" stroke="#fdb92e" stroke-width="2" stroke-linecap="round"/>
-                <line class="ray ray-vis1" data-k="2" data-y="52" x1="188" y1="52" x2="350" y2="52" stroke="#fdb92e" stroke-width="2" stroke-linecap="round"/>
-                <line class="ray ray-vis2" data-k="-2" data-y="64" x1="188" y1="64" x2="350" y2="64" stroke="#a8e05f" stroke-width="2" stroke-linecap="round"/>
-                <line class="ray ray-vis2" data-k="-1" data-y="64" x1="188" y1="64" x2="350" y2="64" stroke="#a8e05f" stroke-width="2" stroke-linecap="round"/>
-                <line class="ray ray-vis2" data-k="0" data-y="64" x1="188" y1="64" x2="350" y2="64" stroke="#a8e05f" stroke-width="2" stroke-linecap="round"/>
-                <line class="ray ray-vis2" data-k="1" data-y="64" x1="188" y1="64" x2="350" y2="64" stroke="#a8e05f" stroke-width="2" stroke-linecap="round"/>
-                <line class="ray ray-vis2" data-k="2" data-y="64" x1="188" y1="64" x2="350" y2="64" stroke="#a8e05f" stroke-width="2" stroke-linecap="round"/>
+            <svg class="rays" id="rays" viewBox="0 0 360 124" aria-hidden="true" focusable="false">
+              <defs>
+                <radialGradient id="sunGlow">
+                  <stop offset="0" stop-color="#ffd36b" stop-opacity=".55"/>
+                  <stop offset="1" stop-color="#ffd36b" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="rayFade" gradientUnits="userSpaceOnUse" x1="196" x2="360" y1="0" y2="0">
+                  <stop offset="0" stop-color="#fff"/>
+                  <stop offset="1" stop-color="#fff" stop-opacity=".12"/>
+                </linearGradient>
+                <mask id="rayMask"><rect x="0" y="0" width="360" height="124" fill="url(#rayFade)"/></mask>
+                <filter id="glowBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+                <clipPath id="paneClip"><rect x="160" y="12" width="36" height="96" rx="4"/></clipPath>
+              </defs>
+              <circle class="rays__glow" cx="28" cy="62" r="30" fill="url(#sunGlow)"/>
+              <circle cx="28" cy="62" r="15" fill="#fdb92e"/>
+              <text class="rays__label" x="56" y="37">NEAR-IR · HEAT</text>
+              <text class="rays__label" x="56" y="101">VISIBLE · DAYLIGHT</text>
+              <g id="rays-in"></g>
+              <g id="rays-back"></g>
+              <ellipse id="rays-diffuse" cx="250" cy="62" rx="70" ry="40" fill="#f3f0e7" opacity="0" filter="url(#glowBlur)"/>
+              <g id="rays-out" mask="url(#rayMask)"></g>
+              <g id="rays-pane"></g>
+              <g class="rays__label rays__label--pane">
+                <text x="166" y="119" text-anchor="middle">D</text>
+                <text x="178" y="119" text-anchor="middle">B</text>
+                <text x="190" y="119" text-anchor="middle">F</text>
               </g>
-              <rect id="rays-pane" x="160" y="10" width="28" height="84" rx="3" fill="#d4eda0" stroke="#f3f0e7" stroke-opacity=".6" stroke-width="1.2"/>
             </svg>
 
             <div class="knob">
