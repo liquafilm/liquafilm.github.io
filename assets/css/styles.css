@@ -2059,3 +2059,4 @@ sup.fn a:hover { color: var(--accent); }
   transition: background-color 0.2s, border-color 0.2s;
 }
 .copy-btn:hover { background: rgba(10, 13, 26, 0.08); border-color: var(--ink); }
+.people-note { margin: 20px 0 0; font-size: 14px; color: var(--muted); }
