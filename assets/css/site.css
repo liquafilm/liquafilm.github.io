@@ -16,7 +16,9 @@
   --pad: clamp(20px, 4vw, 56px);
   --bar: 88px;
   --sheet: min(62%, 860px);
+  --gutter: clamp(28px, 5vw, 76px);
   --ease: cubic-bezier(0.22, 0.8, 0.2, 1);
+  --slide: 0.7s;
 }
 
 *,
@@ -29,11 +31,6 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
-/* Keep the layout width identical between the long and the short inner page. */
-html.inner {
-  scrollbar-gutter: stable;
-}
-
 body {
   margin: 0;
   font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -43,10 +40,6 @@ body {
   background: var(--ink);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-body.inner {
-  background: var(--paper);
 }
 
 img {
@@ -98,7 +91,9 @@ ol {
   top: 12px;
 }
 
-/* ---------- The photograph: fixed on every page ---------- */
+/* ---------- The photograph ----------
+   One fixed element behind every page. It is never reloaded or resized:
+   pages are swapped in place (see site.js) and a sheet slides over it. */
 
 .backdrop {
   position: fixed;
@@ -113,49 +108,63 @@ ol {
   height: 100%;
   object-fit: cover;
   object-position: 55% 50%;
+  transition: transform var(--slide) var(--ease);
+  will-change: transform;
 }
 
+/* Beside the sheet, slide the photograph along so the window stays in view. */
+.inner .backdrop img {
+  transform: translateX(-26vw);
+}
+
+.backdrop::before,
 .backdrop::after {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
   pointer-events: none;
+}
+
+.backdrop::before {
   background:
-    linear-gradient(180deg, rgba(10, 13, 26, 0.55) 0%, rgba(10, 13, 26, 0) 22%),
-    linear-gradient(0deg, rgba(10, 13, 26, 0.94) 0%, rgba(10, 13, 26, 0.78) 26%, rgba(10, 13, 26, 0.3) 46%, rgba(10, 13, 26, 0) 60%);
+    linear-gradient(180deg, rgba(10, 13, 26, 0.58) 0%, rgba(10, 13, 26, 0) 24%),
+    linear-gradient(0deg, rgba(10, 13, 26, 0.55) 0%, rgba(10, 13, 26, 0) 22%);
 }
 
-.inner .backdrop {
-  right: var(--sheet);
-}
-
-.inner .backdrop img {
-  object-position: 46% 50%;
+/* Heavier shade behind the landing copy; fades away on the inner pages. */
+.backdrop::after {
+  background: linear-gradient(0deg, rgba(10, 13, 26, 0.94) 0%, rgba(10, 13, 26, 0.78) 26%, rgba(10, 13, 26, 0.3) 46%, rgba(10, 13, 26, 0) 60%);
+  transition: opacity 0.4s ease;
 }
 
 .inner .backdrop::after {
-  background:
-    linear-gradient(180deg, rgba(10, 13, 26, 0.6) 0%, rgba(10, 13, 26, 0) 26%),
-    linear-gradient(0deg, rgba(10, 13, 26, 0.7) 0%, rgba(10, 13, 26, 0) 30%);
+  opacity: 0;
 }
 
 .caption {
   position: absolute;
   left: var(--pad);
-  right: var(--pad);
   bottom: 28px;
-  z-index: 1;
+  z-index: 2;
   color: rgba(255, 255, 255, 0.86);
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.inner .caption {
+  opacity: 1;
+  transition-delay: 0.35s;
 }
 
 /* ---------- Header ---------- */
 
 .top {
-  position: absolute;
+  position: fixed;
   inset: 0 0 auto 0;
   z-index: 3;
   height: var(--bar);
@@ -163,17 +172,18 @@ ol {
   display: flex;
   align-items: center;
   color: #fff;
+  pointer-events: none;
+}
+
+.top a {
+  pointer-events: auto;
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  height: var(--bar);
   font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-decoration: none;
-  view-transition-name: brand;
 }
 
 .nav {
@@ -182,7 +192,12 @@ ol {
   gap: clamp(18px, 2.6vw, 36px);
   font-size: 0.9rem;
   font-weight: 500;
-  view-transition-name: nav;
+  transition: color 0.3s ease;
+}
+
+.inner .nav {
+  color: var(--navy);
+  transition-delay: 0.12s;
 }
 
 .nav a {
@@ -215,16 +230,6 @@ ol {
 .nav a:hover::after,
 .nav a[aria-current="page"]::after {
   transform: scaleX(1);
-}
-
-.inner .brand {
-  position: fixed;
-  top: 0;
-  left: var(--pad);
-}
-
-.inner .nav {
-  color: var(--navy);
 }
 
 /* ---------- Buttons ---------- */
@@ -288,22 +293,43 @@ ol {
   background: var(--ink);
 }
 
+/* ---------- Views ----------
+   Each page's <main> is a fixed layer with its own scrolling. */
+
+.view {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.view:focus {
+  outline: none;
+}
+
+.view[data-state="out"] {
+  overflow: hidden;
+  pointer-events: none;
+}
+
 /* ---------- Landing ---------- */
 
-.hero {
-  position: relative;
-  z-index: 2;
-  min-height: 100vh;
-  min-height: 100svh;
+.view--hero {
   padding: calc(var(--bar) + 24px) var(--pad) 0;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
   color: #fff;
-  view-transition-name: hero;
+  transition: opacity 0.45s ease 0.28s;
+}
+
+.view--hero[data-state="out"] {
+  opacity: 0;
+  transition: opacity 0.15s ease;
 }
 
 .hero__copy {
+  margin-top: auto;
   display: grid;
   grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
   align-items: end;
@@ -339,7 +365,7 @@ ol {
   text-wrap: balance;
 }
 
-.hero .lede {
+.view--hero .lede {
   max-width: 46ch;
   font-size: 0.98rem;
   color: rgba(255, 255, 255, 0.88);
@@ -377,24 +403,51 @@ ol {
   color: rgba(255, 255, 255, 0.78);
 }
 
-/* ---------- Inner pages: a cream sheet beside the photograph ---------- */
+/* ---------- Inner pages: a cream sheet over the photograph ---------- */
 
-.sheet {
-  position: relative;
-  z-index: 2;
+.sheet__panel {
   width: var(--sheet);
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: 100%;
   margin-left: auto;
-  padding: calc(var(--bar) + 44px) clamp(28px, 5vw, 76px) 36px;
+  padding: 0 var(--gutter) 36px;
   display: flex;
   flex-direction: column;
   background: var(--paper);
+  transition: transform var(--slide) var(--ease);
+  will-change: transform;
+}
+
+.view--sheet[data-state="out"] .sheet__panel {
+  transform: translateX(101%);
+}
+
+/* Switching between two inner pages: the sheet stays, its content cross-fades. */
+[data-nav="swap"] .view--sheet[data-state="out"] {
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+[data-nav="swap"] .view--sheet[data-state="out"] .sheet__panel {
+  transform: none;
+  transition: none;
+}
+
+/* Keeps scrolled content clear of the navigation. */
+.sheet__panel::before {
+  content: "";
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  flex: none;
+  height: var(--bar);
+  margin: 0 calc(-1 * var(--gutter));
+  background: linear-gradient(var(--paper) 70%, rgba(241, 240, 232, 0));
 }
 
 .sheet__inner {
   width: 100%;
   max-width: 640px;
+  padding-top: 44px;
 }
 
 .kicker {
@@ -414,7 +467,7 @@ ol {
   text-wrap: balance;
 }
 
-.sheet .lede {
+.view--sheet .lede {
   max-width: 52ch;
   font-size: 1.05rem;
   color: var(--slate);
@@ -765,132 +818,64 @@ ol {
   }
 }
 
-/* ---------- Page-to-page ----------
-   Only viewport-sized layers are captured, so switching pages stays cheap:
-   the photograph is one layer that resizes, the page beneath it cross-fades. */
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01s !important;
+    transition-delay: 0s !important;
   }
 }
 
-@keyframes fade-out {
-  to {
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation-duration: 0.22s;
-  }
-
-  ::view-transition-old(hero) {
-    animation: fade-out 0.15s ease both;
-  }
-
-  ::view-transition-new(hero) {
-    animation: fade-in 0.45s 0.3s ease both;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) and (min-width: 901px) {
-  :root {
-    --shift: 0.6s;
-  }
-
-  .backdrop {
-    view-transition-name: backdrop;
-  }
-
-  ::view-transition-group(backdrop) {
-    animation-duration: var(--shift);
-    animation-timing-function: cubic-bezier(0.22, 0.8, 0.2, 1);
-  }
-
-  /* While the layer resizes, only the full-width capture of the photograph is
-     shown, cropped to the moving edge. The narrow capture is never stretched. */
-  ::view-transition-old(backdrop),
-  ::view-transition-new(backdrop) {
-    height: 100%;
-    object-fit: cover;
-    object-position: 46% 50%;
-    mix-blend-mode: normal;
-  }
-
-  /* Arriving on an inner page: the outgoing photograph stays solid and is
-     cropped down; the new one fades in once the layer has settled. */
-  html.inner::view-transition-old(backdrop) {
-    width: 100%;
-    animation: none;
-  }
-
-  html.inner::view-transition-new(backdrop) {
-    width: 100%;
-    animation: fade-in calc(var(--shift) * 0.25) calc(var(--shift) * 0.75) ease both;
-  }
-
-  /* Returning home: the full photograph takes over at once and grows across
-     the sheet, which stays put underneath. */
-  html.home::view-transition-old(backdrop) {
-    width: auto;
-    animation: none;
-  }
-
-  html.home::view-transition-new(backdrop) {
-    width: 100%;
-    animation: fade-in calc(var(--shift) * 0.15) ease both;
-  }
-
-  html.home::view-transition-old(root) {
-    animation: none;
-  }
-
-  html.home::view-transition-new(root) {
-    animation: none;
-    opacity: 0;
-  }
-}
-
-/* ---------- Small screens: photograph on top, sheet slides over it ---------- */
+/* ---------- Small screens: the sheet rises from the bottom ---------- */
 
 @media (max-width: 900px) {
   :root {
     --bar: 72px;
+    --gutter: 22px;
   }
 
-  .inner .backdrop {
-    right: 0;
-    bottom: auto;
-    height: 46vh;
-    height: 46svh;
+  .inner .backdrop img {
+    transform: none;
+  }
+
+  .backdrop::after {
+    background: linear-gradient(0deg, rgba(10, 13, 26, 0.96) 0%, rgba(10, 13, 26, 0.88) 42%, rgba(10, 13, 26, 0.45) 62%, rgba(10, 13, 26, 0) 80%);
   }
 
   .caption {
     display: none;
   }
 
-  .inner .brand {
-    position: static;
-  }
-
   .inner .nav {
     color: #fff;
   }
 
-  .sheet {
+  /* The header strip of the photograph stays visible above the sheet. */
+  .view--sheet {
+    top: var(--bar);
+  }
+
+  .sheet__panel {
+    --peek: calc(40vh - var(--bar));
+    --peek: calc(40svh - var(--bar));
     width: 100%;
-    min-height: 60vh;
-    margin-top: 40vh;
-    margin-top: 40svh;
-    padding: 40px 22px 28px;
+    min-height: calc(100% - var(--peek));
+    margin-top: var(--peek);
+    padding-bottom: 28px;
     border-radius: 22px 22px 0 0;
+  }
+
+  .view--sheet[data-state="out"] .sheet__panel {
+    transform: translateY(100vh);
+  }
+
+  .sheet__panel::before {
+    display: none;
+  }
+
+  .sheet__inner {
+    padding-top: 40px;
   }
 
   .label,
@@ -899,18 +884,12 @@ ol {
     margin-top: 44px;
   }
 
-  .home .backdrop::after {
-    background:
-      linear-gradient(180deg, rgba(10, 13, 26, 0.55) 0%, rgba(10, 13, 26, 0) 18%),
-      linear-gradient(0deg, rgba(10, 13, 26, 0.96) 0%, rgba(10, 13, 26, 0.88) 42%, rgba(10, 13, 26, 0.45) 62%, rgba(10, 13, 26, 0) 80%);
-  }
-
   .hero__copy {
     grid-template-columns: 1fr;
     gap: 16px;
   }
 
-  .hero .lede {
+  .view--hero .lede {
     max-width: 52ch;
   }
 
@@ -931,7 +910,7 @@ ol {
     letter-spacing: 0.13em;
   }
 
-  .hero .lede {
+  .view--hero .lede {
     font-size: 0.94rem;
   }
 
@@ -976,5 +955,4 @@ ol {
   .next {
     padding: 24px 22px 26px;
   }
-
 }
