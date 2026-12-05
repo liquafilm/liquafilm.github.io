@@ -1,22 +1,18 @@
 /* Liquafilm — three pages, one photograph.
-   Palette and type follow the Dec 2026 deck: Poppins, navy on cream, green accent. */
+   Poppins throughout; white type over the photograph and a black panel. */
 
 :root {
   --cream: #f4f2ea;
-  --paper: #f1f0e8;
-  --line: #dfdcce;
-  --sand: #b9b5a3;
   --navy: #2f3d56;
   --ink: #0a0d1a;
-  --slate: #4c5060;
-  --green: #2f7a4e;
-  --mint: #9fd3ae;
   --lime: #84bb00;
 
   --pad: clamp(20px, 4vw, 56px);
   --bar: 88px;
-  --sheet: min(62%, 860px);
-  --gutter: clamp(28px, 5vw, 76px);
+  --sheet: clamp(430px, 40%, 720px);
+  --feather: 11vw;
+  --gutter: clamp(24px, 3vw, 48px);
+  --rule: rgba(255, 255, 255, 0.16);
   --ease: cubic-bezier(0.22, 0.8, 0.2, 1);
   --slide: 0.7s;
 }
@@ -92,8 +88,8 @@ ol {
 }
 
 /* ---------- The photograph ----------
-   One fixed element behind every page. It is never reloaded or resized:
-   pages are swapped in place (see site.js) and a sheet slides over it. */
+   One fixed element behind every page. It is never reloaded, moved or resized:
+   pages are swapped in place (see site.js) and a black panel slides over it. */
 
 .backdrop {
   position: fixed;
@@ -108,13 +104,6 @@ ol {
   height: 100%;
   object-fit: cover;
   object-position: 55% 50%;
-  transition: transform var(--slide) var(--ease);
-  will-change: transform;
-}
-
-/* Beside the sheet, slide the photograph along so the window stays in view. */
-.inner .backdrop img {
-  transform: translateX(-26vw);
 }
 
 .backdrop::before,
@@ -127,38 +116,17 @@ ol {
 }
 
 .backdrop::before {
-  background:
-    linear-gradient(180deg, rgba(10, 13, 26, 0.58) 0%, rgba(10, 13, 26, 0) 24%),
-    linear-gradient(0deg, rgba(10, 13, 26, 0.55) 0%, rgba(10, 13, 26, 0) 22%);
+  background: linear-gradient(180deg, rgba(10, 13, 26, 0.58) 0%, rgba(10, 13, 26, 0) 24%);
 }
 
-/* Heavier shade behind the landing copy; fades away on the inner pages. */
+/* Shade behind the landing copy; fades away on the inner pages. */
 .backdrop::after {
-  background: linear-gradient(0deg, rgba(10, 13, 26, 0.9) 0%, rgba(10, 13, 26, 0.62) 20%, rgba(10, 13, 26, 0.2) 36%, rgba(10, 13, 26, 0) 48%);
+  background: linear-gradient(0deg, rgba(10, 13, 26, 0.92) 0%, rgba(10, 13, 26, 0.68) 22%, rgba(10, 13, 26, 0.24) 40%, rgba(10, 13, 26, 0) 54%);
   transition: opacity 0.4s ease;
 }
 
 .inner .backdrop::after {
   opacity: 0;
-}
-
-.caption {
-  position: absolute;
-  left: var(--pad);
-  bottom: 28px;
-  z-index: 2;
-  color: rgba(255, 255, 255, 0.86);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.inner .caption {
-  opacity: 1;
-  transition-delay: 0.35s;
 }
 
 /* ---------- Header ---------- */
@@ -192,12 +160,6 @@ ol {
   gap: clamp(18px, 2.6vw, 36px);
   font-size: 0.9rem;
   font-weight: 500;
-  transition: color 0.3s ease;
-}
-
-.inner .nav {
-  color: var(--navy);
-  transition-delay: 0.12s;
 }
 
 .nav a {
@@ -232,58 +194,6 @@ ol {
   transform: scaleX(1);
 }
 
-/* ---------- Buttons ---------- */
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  height: 52px;
-  padding: 0 26px;
-  border: 1.5px solid transparent;
-  border-radius: 999px;
-  font: inherit;
-  font-size: 0.95rem;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-
-.btn svg {
-  width: 16px;
-  height: 16px;
-  transition: transform 0.25s var(--ease);
-}
-
-.btn:hover svg {
-  transform: translateX(3px);
-}
-
-.btn:active {
-  transform: scale(0.98);
-}
-
-.btn--light {
-  background: var(--cream);
-  color: var(--navy);
-}
-
-.btn--light:hover {
-  background: #fff;
-}
-
-.btn--ghost {
-  border-color: rgba(255, 255, 255, 0.55);
-  color: #fff;
-}
-
-.btn--ghost:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: #fff;
-}
-
 /* ---------- Views ----------
    Each page's <main> is a fixed layer with its own scrolling. */
 
@@ -293,6 +203,7 @@ ol {
   z-index: 2;
   overflow: hidden auto;
   overscroll-behavior: contain;
+  color: #fff;
 }
 
 .view:focus {
@@ -304,13 +215,18 @@ ol {
   pointer-events: none;
 }
 
+.credit {
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.6);
+}
+
 /* ---------- Landing ---------- */
 
 .view--hero {
   padding: calc(var(--bar) + 24px) var(--pad) 0;
   display: flex;
   flex-direction: column;
-  color: #fff;
   transition: opacity 0.45s ease 0.28s;
 }
 
@@ -324,8 +240,8 @@ ol {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
-  gap: 28px clamp(28px, 5vw, 80px);
-  padding-bottom: clamp(36px, 6.5vh, 68px);
+  gap: 24px clamp(28px, 5vw, 80px);
+  padding-bottom: clamp(30px, 5.5vh, 56px);
 }
 
 .display {
@@ -336,35 +252,49 @@ ol {
   text-wrap: balance;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding-bottom: 0.5em;
+.sub {
+  max-width: 46ch;
+  margin-top: 0.9em;
+  font-size: clamp(1.02rem, 1.45vw, 1.35rem);
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.9);
+  text-wrap: balance;
 }
 
-/* ---------- Inner pages: a cream sheet over the photograph ---------- */
+/* ---------- Inner pages: a black panel over the left of the photograph ---------- */
 
 .sheet__panel {
+  position: relative;
   width: var(--sheet);
   min-height: 100%;
-  margin-left: auto;
-  padding: 0 var(--gutter) 36px;
+  padding: 0 var(--gutter) 30px var(--pad);
   display: flex;
   flex-direction: column;
-  background: var(--paper);
-  /* Extends the sheet past both ends, so the elastic bounce at the end of a
-     scroll shows more sheet instead of the page behind it. */
-  box-shadow: 0 50vh 0 var(--paper), 0 -50vh 0 var(--paper);
+  background: var(--ink);
+  /* Extends the panel past both ends, so the elastic bounce at the end of a
+     scroll shows more panel instead of the photograph behind it. */
+  box-shadow: 0 50vh 0 var(--ink), 0 -50vh 0 var(--ink);
   transition: transform var(--slide) var(--ease);
   will-change: transform;
 }
 
-.view--sheet[data-state="out"] .sheet__panel {
-  transform: translateX(101%);
+/* A soft edge where the panel meets the photograph. */
+.sheet__panel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(100% - 1px);
+  width: var(--feather);
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(10, 13, 26, 1) 0%, rgba(10, 13, 26, 0.86) 18%, rgba(10, 13, 26, 0.6) 42%, rgba(10, 13, 26, 0.3) 68%, rgba(10, 13, 26, 0.1) 86%, rgba(10, 13, 26, 0) 100%);
 }
 
-/* Switching between two inner pages: the sheet stays, its content cross-fades. */
+.view--sheet[data-state="out"] .sheet__panel {
+  transform: translateX(calc(-100% - var(--feather)));
+}
+
+/* Switching between two inner pages: the panel stays, its content cross-fades. */
 [data-nav="swap"] .view--sheet[data-state="out"] {
   opacity: 0;
   transition: opacity 0.22s ease;
@@ -375,7 +305,7 @@ ol {
   transition: none;
 }
 
-/* Keeps scrolled content clear of the navigation. */
+/* Keeps scrolled content clear of the wordmark. */
 .sheet__panel::before {
   content: "";
   position: sticky;
@@ -383,116 +313,118 @@ ol {
   z-index: 1;
   flex: none;
   height: var(--bar);
-  margin: 0 calc(-1 * var(--gutter));
-  background: linear-gradient(var(--paper) 70%, rgba(241, 240, 232, 0));
+  margin: 0 calc(-1 * var(--gutter)) 0 calc(-1 * var(--pad));
+  background: linear-gradient(var(--ink) 70%, rgba(10, 13, 26, 0));
 }
 
 .sheet__inner {
   width: 100%;
-  max-width: 640px;
-  padding-top: 44px;
-}
-
-.kicker {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--green);
+  max-width: 580px;
+  padding-top: 36px;
 }
 
 .title {
-  margin: 0.4em 0 0.5em;
-  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-size: clamp(1.9rem, 2.9vw, 2.7rem);
   font-weight: 700;
-  line-height: 1.08;
+  line-height: 1.1;
   letter-spacing: -0.022em;
   text-wrap: balance;
 }
 
-.view--sheet .lede {
-  max-width: 52ch;
-  font-size: 1.05rem;
-  color: var(--slate);
+.sheet__panel > .credit {
+  margin-top: auto;
+  padding-top: 56px;
 }
 
 /* Traction: one figure per row */
 
 .facts {
-  margin-top: 36px;
-  border-top: 1px solid var(--line);
+  margin-top: 32px;
+  border-top: 1px solid var(--rule);
 }
 
 .facts li {
   display: grid;
-  grid-template-columns: 7.5rem minmax(0, 1fr);
+  grid-template-columns: 6.6rem minmax(0, 1fr);
   align-items: baseline;
-  gap: 20px;
-  padding: 17px 0;
-  border-bottom: 1px solid var(--line);
+  gap: 18px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--rule);
 }
 
 .facts strong {
-  font-size: 1.75rem;
+  font-size: 1.6rem;
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.02em;
-  color: var(--green);
 }
 
 .facts span {
-  font-size: 0.98rem;
+  font-size: 0.95rem;
   line-height: 1.5;
-  color: var(--slate);
+  color: rgba(255, 255, 255, 0.76);
 }
 
 /* Contact: one person per row */
 
 .people {
-  margin-top: 36px;
-  border-top: 1px solid var(--line);
+  margin-top: 32px;
+  border-top: 1px solid var(--rule);
 }
 
 .people li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 24px;
   padding: 20px 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--rule);
 }
 
 .people span {
+  display: block;
   font-size: 1.1rem;
   font-weight: 600;
 }
 
-.people a {
-  font-size: 1.05rem;
-  color: var(--green);
+.people__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-top: 6px;
+}
+
+.people__links a:not(.pill) {
+  font-size: 1.02rem;
+  color: rgba(255, 255, 255, 0.86);
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
   overflow-wrap: anywhere;
 }
 
-.people a:hover {
-  color: var(--navy);
+.people__links a:not(.pill):hover {
+  color: #fff;
 }
 
-/* ---------- Sheet footer ---------- */
-
-.foot {
-  margin-top: auto;
-  padding-top: 72px;
-  max-width: 640px;
-  font-size: 0.78rem;
-  line-height: 1.7;
-  color: var(--slate);
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 13px 0 11px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.foot a {
-  text-underline-offset: 3px;
+.pill svg {
+  width: 13px;
+  height: 13px;
+}
+
+.pill:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #fff;
 }
 
 /* ---------- Entrance ---------- */
@@ -510,17 +442,8 @@ ol {
     animation: rise 0.8s var(--ease) both;
   }
 
-  .hero__copy > .actions,
   .sheet__inner > :nth-child(2) {
     animation-delay: 0.08s;
-  }
-
-  .sheet__inner > :nth-child(3) {
-    animation-delay: 0.16s;
-  }
-
-  .sheet__inner > :nth-child(n + 4) {
-    animation-delay: 0.22s;
   }
 }
 
@@ -533,7 +456,7 @@ ol {
   }
 }
 
-/* ---------- Small screens: the sheet rises from the bottom ---------- */
+/* ---------- Small screens: the panel rises from the bottom ---------- */
 
 @media (max-width: 900px) {
   :root {
@@ -541,23 +464,11 @@ ol {
     --gutter: 22px;
   }
 
-  .inner .backdrop img {
-    transform: none;
-  }
-
   .backdrop::after {
-    background: linear-gradient(0deg, rgba(10, 13, 26, 0.94) 0%, rgba(10, 13, 26, 0.74) 28%, rgba(10, 13, 26, 0.3) 46%, rgba(10, 13, 26, 0) 60%);
+    background: linear-gradient(0deg, rgba(10, 13, 26, 0.94) 0%, rgba(10, 13, 26, 0.76) 30%, rgba(10, 13, 26, 0.3) 50%, rgba(10, 13, 26, 0) 64%);
   }
 
-  .caption {
-    display: none;
-  }
-
-  .inner .nav {
-    color: #fff;
-  }
-
-  /* The header strip of the photograph stays visible above the sheet. */
+  /* The header strip of the photograph stays visible above the panel. */
   .view--sheet {
     top: var(--bar);
   }
@@ -568,30 +479,27 @@ ol {
     width: 100%;
     min-height: calc(100% - var(--peek));
     margin-top: var(--peek);
-    padding-bottom: 28px;
+    padding: 0 var(--gutter) 26px;
     border-radius: 22px 22px 0 0;
-    box-shadow: 0 50vh 0 var(--paper);
+    box-shadow: 0 50vh 0 var(--ink);
   }
 
   .view--sheet[data-state="out"] .sheet__panel {
     transform: translateY(100vh);
   }
 
-  .sheet__panel::before {
+  .sheet__panel::before,
+  .sheet__panel::after {
     display: none;
   }
 
   .sheet__inner {
-    padding-top: 40px;
+    padding-top: 34px;
   }
 
   .hero__copy {
     grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  .actions {
-    padding-bottom: 0;
+    gap: 22px;
   }
 }
 
@@ -600,25 +508,13 @@ ol {
     display: none;
   }
 
-  .actions {
-    gap: 10px;
-  }
-
-  .actions .btn {
-    flex: 1 1 auto;
-    height: 48px;
-    padding: 0 14px;
-    font-size: 0.9rem;
-    white-space: nowrap;
-  }
-
   .facts li {
-    grid-template-columns: 5.4rem minmax(0, 1fr);
+    grid-template-columns: 5.2rem minmax(0, 1fr);
     gap: 14px;
   }
 
   .facts strong {
-    font-size: 1.35rem;
+    font-size: 1.3rem;
   }
 
   .facts span {
